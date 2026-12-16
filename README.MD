@@ -1,11 +1,12 @@
-HARTSOFT.US / PRODUCTS / MEOWPAD TV
+Hartsoft.us
 
-Their screen. Their playground.
+  Independent software development.
 
-Meet MeowPad TV.
+HartPad
 
-An interactive entertainment experience built for curious cats and the humans who love them.
+ - A powerful text editor for Android.
 
-Watch. Chase. Play. Purr.
 
-From wildlife videos to interactive touchscreen games, MeowPad TV turns an ordinary Android device into a feline-friendly entertainment center.
+MeowPad TV
+
+ - Interactive entertainment for cats.
