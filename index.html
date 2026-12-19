@@ -1497,8 +1497,8 @@
         <div class="hero-mini-bar">
           <div><strong>Also for Windows:</strong> Handy desktop apps &amp; utilities</div>
           <div class="mini-pills">
-            <a class="mini-pill" href="https://hartquiz.hartsoft.us" target="_blank" rel="noopener noreferrer">HartQuiz &#8599;</a>
-            <a class="mini-pill" href="https://hartmail.hartsoft.us" target="_blank" rel="noopener noreferrer">HartMail &#8599;</a>
+            <a class="mini-pill" href="hartquiz.html">HartQuiz &rarr;</a>
+            <a class="mini-pill" href="hartmail.html">HartMail &rarr;</a>
           </div>
         </div>
       </div>
@@ -1550,10 +1550,6 @@
               <span class="btn-disabled" aria-disabled="true">
                 <span>Google Play &bull; Coming Soon</span>
               </span>
-              <a class="secondary-link" href="index.html">
-                <span>View App Page</span>
-                <span aria-hidden="true">&#8594;</span>
-              </a>
             </div>
           </div>
 
@@ -1777,9 +1773,9 @@
           </ul>
 
           <div class="app-actions" style="margin-top:auto;">
-            <a class="primary-button" href="https://hartquiz.hartsoft.us" target="_blank" rel="noopener noreferrer">
-              <span>Visit HartQuiz</span>
-              <span aria-hidden="true">&#8599;</span>
+            <a class="primary-button" href="hartquiz.html">
+              <span>View HartQuiz Page</span>
+              <span aria-hidden="true">&#8594;</span>
             </a>
           </div>
         </article>
@@ -1816,9 +1812,9 @@
           </ul>
 
           <div class="app-actions" style="margin-top:auto;">
-            <a class="secondary-link" style="border-color:rgba(52,211,153,0.45);color:var(--mint);" href="https://hartmail.hartsoft.us" target="_blank" rel="noopener noreferrer">
-              <span>Visit HartMail</span>
-              <span aria-hidden="true">&#8599;</span>
+            <a class="secondary-link" style="border-color:rgba(52,211,153,0.45);color:var(--mint);" href="hartmail.html">
+              <span>View HartMail Page</span>
+              <span aria-hidden="true">&#8594;</span>
             </a>
           </div>
         </article>
@@ -1888,7 +1884,11 @@
         </div>
         <div class="faq-card">
           <h3>Where can I get help or updates?</h3>
-          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details, downloads, and creator support.</p>
+          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details and downloads, or contact Hartsoft support directly.</p>
+          <button type="button" class="secondary-link support-email-btn" style="margin-top:12px;cursor:pointer;font-family:inherit;font-size:0.9rem;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
+            <span aria-hidden="true">&#9993;&#65039;</span>
+            <span>Click here to email support</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1910,11 +1910,11 @@
           <span>HartPad</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
-        <a class="secondary-link" href="https://hartquiz.hartsoft.us" target="_blank" rel="noopener noreferrer">
-          <span>HartQuiz &#8599;</span>
+        <a class="secondary-link" href="hartquiz.html">
+          <span>HartQuiz &rarr;</span>
         </a>
-        <a class="secondary-link" href="https://hartmail.hartsoft.us" target="_blank" rel="noopener noreferrer">
-          <span>HartMail &#8599;</span>
+        <a class="secondary-link" href="hartmail.html">
+          <span>HartMail &rarr;</span>
         </a>
       </div>
     </section>
@@ -1926,9 +1926,9 @@
       <div class="footer-links">
         <a href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">MeowPad TV</a>
         <a href="https://hartpad.hartsoft.us/" target="_blank" rel="noopener noreferrer">HartPad</a>
-        <a href="https://hartquiz.hartsoft.us" target="_blank" rel="noopener noreferrer">HartQuiz</a>
-        <a href="https://hartmail.hartsoft.us" target="_blank" rel="noopener noreferrer">HartMail</a>
-        <a href="#faq">Privacy</a>
+        <a href="hartquiz.html">HartQuiz</a>
+        <a href="hartmail.html">HartMail</a>
+        <a href="#faq">Support &amp; Privacy</a>
       </div>
     </footer>
   </main>
@@ -2140,6 +2140,18 @@
         if (e.key === "Escape" && lightbox.classList.contains("open")) {
           closeLightbox();
         }
+      });
+      document.querySelectorAll(".support-email-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var u = [115,117,112,112,111,114,116];
+          var d = [104,97,114,116,115,111,102,116,46,117,115];
+          var p = [109,97,105,108,116,111,58];
+          var el = document.createElement("a");
+          el.href = String.fromCharCode.apply(null, p) + String.fromCharCode.apply(null, u) + String.fromCharCode(64) + String.fromCharCode.apply(null, d);
+          document.body.appendChild(el);
+          el.click();
+          document.body.removeChild(el);
+        });
       });
     })();
   </script>
