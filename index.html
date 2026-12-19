@@ -267,6 +267,23 @@
       transform: translateY(-1px);
     }
 
+    .btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: not-allowed;
+      user-select: none;
+      opacity: 0.78;
+    }
+
     /* Hero */
     .hero {
       display: grid;
@@ -1457,11 +1474,11 @@
       </div>
 
       <div class="hero-showcase" aria-label="Featured Hartsoft.us apps">
-        <a class="hero-app-card" href="http://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+        <a class="hero-app-card" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
           <div class="hero-card-icon round">
             <img src="assets/meowpadtv-icon.jpg" alt="MeowPad TV icon" />
           </div>
-          <span class="hero-card-tag mint">Android App &bull; Main Release</span>
+          <span class="hero-card-tag amber">Android App &bull; Coming Soon</span>
           <div class="hero-card-title">MeowPad TV</div>
           <p class="hero-card-desc">Cat-safe wildlife TV, paw-swipe chase games, soothing music, and a human safety lock.</p>
           <span class="hero-card-link">Visit MeowPad TV &#8599;</span>
@@ -1471,7 +1488,7 @@
           <div class="hero-card-icon">
             <img src="assets/hartpad-icon.png" alt="HartPad icon" />
           </div>
-          <span class="hero-card-tag amber">Android App &bull; Main Release</span>
+          <span class="hero-card-tag amber">Android App &bull; Coming Soon</span>
           <div class="hero-card-title">HartPad</div>
           <p class="hero-card-desc">Fast, offline plain-text, code &amp; hex editor with 18 themes, 6 fonts, and zero clutter.</p>
           <span class="hero-card-link">Visit HartPad &#8599;</span>
@@ -1505,7 +1522,7 @@
               </div>
               <div>
                 <div class="badge-row">
-                  <span class="app-tag">Available on Google Play</span>
+                  <span class="app-tag amber">Coming Soon</span>
                   <span class="app-tag cyan">9 Languages</span>
                 </div>
                 <h3 class="app-name">MeowPad TV</h3>
@@ -1526,14 +1543,13 @@
             </div>
 
             <div class="app-actions">
-              <a class="primary-button" href="http://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+              <a class="primary-button" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
                 <span>Visit MeowPad TV</span>
                 <span aria-hidden="true">&#8599;</span>
               </a>
-              <a class="secondary-link" href="https://play.google.com/store/apps/details?id=com.aistudio.purrpad.mwxkqt" target="_blank" rel="noopener noreferrer">
-                <span>Google Play</span>
-                <span aria-hidden="true">&#8599;</span>
-              </a>
+              <span class="btn-disabled" aria-disabled="true">
+                <span>Google Play &bull; Coming Soon</span>
+              </span>
               <a class="secondary-link" href="index.html">
                 <span>View App Page</span>
                 <span aria-hidden="true">&#8594;</span>
@@ -1567,6 +1583,7 @@
                 </div>
                 <div>
                   <div class="badge-row">
+                    <span class="app-tag amber">Coming Soon</span>
                     <span class="app-tag amber">One-Time Pro Unlock &bull; No Subscriptions</span>
                     <span class="app-tag cyan">Offline &amp; Ad-Free</span>
                   </div>
@@ -1593,10 +1610,9 @@
                   <span>Visit HartPad</span>
                   <span aria-hidden="true">&#8599;</span>
                 </a>
-                <a class="secondary-link" href="https://play.google.com/store/apps/details?id=com.aistudio.hartedit.hsfxkp" target="_blank" rel="noopener noreferrer">
-                  <span>Google Play</span>
-                  <span aria-hidden="true">&#8599;</span>
-                </a>
+                <span class="btn-disabled" aria-disabled="true">
+                  <span>Google Play &bull; Coming Soon</span>
+                </span>
               </div>
             </div>
 
@@ -1886,7 +1902,7 @@
       <h2>Explore Everything Hartsoft.us Offers</h2>
       <p>Jump straight to MeowPad TV or HartPad, or check out the upcoming Windows utilities crafted by Jessica Hartmann.</p>
       <div class="cta-buttons">
-        <a class="primary-button" href="http://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+        <a class="primary-button" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
           <span>MeowPad TV</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
@@ -1908,7 +1924,7 @@
         <strong>Hartsoft.us</strong> &bull; Apps &amp; Utilities by <strong>Jessica Hartmann</strong> &bull; &copy; 2026
       </div>
       <div class="footer-links">
-        <a href="http://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">MeowPad TV</a>
+        <a href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">MeowPad TV</a>
         <a href="https://hartpad.hartsoft.us/" target="_blank" rel="noopener noreferrer">HartPad</a>
         <a href="https://hartquiz.hartsoft.us" target="_blank" rel="noopener noreferrer">HartQuiz</a>
         <a href="https://hartmail.hartsoft.us" target="_blank" rel="noopener noreferrer">HartMail</a>
