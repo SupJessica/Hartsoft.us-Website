@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta Tester Application — Hartsoft.us</title>
+  <meta
+    name="description"
+    content="Apply to beta test upcoming Android and Windows apps from Hartsoft.us, including MeowPad TV, HartPad, HartQuiz, and HartMail."
+  />
+  <link rel="icon" type="image/png" href="assets/hartpad-icon.png" />
+  <style>
+    :root {
+      --bg-navy: #0b132b;
+      --bg-indigo: #132043;
+      --surface: #192644;
+      --surface-elevated: #22335a;
+      --surface-soft: rgba(25, 38, 68, 0.78);
+      --cyan: #38bdf8;
+      --cyan-bright: #7dd3fc;
+      --amber: #fbbf24;
+      --mint: #34d399;
+      --coral: #fb7185;
+      --violet: #a78bfa;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: rgba(125, 211, 252, 0.24);
+      --border-amber: rgba(251, 191, 36, 0.36);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --shadow-card: 0 24px 54px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-navy);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(251, 191, 36, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 72%, rgba(52, 211, 153, 0.08), transparent 44%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-indigo) 54%, #0a1126 100%);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Ambient floating fireflies */
+    .fireflies {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .firefly {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 14px 4px rgba(251, 191, 36, 0.45);
+      opacity: 0.45;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    .firefly.cyan {
+      background: var(--cyan-bright);
+      box-shadow: 0 0 14px 4px rgba(125, 211, 252, 0.45);
+    }
+
+    .firefly.mint {
+      background: var(--mint);
+      box-shadow: 0 0 14px 4px rgba(52, 211, 153, 0.38);
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(0.9); opacity: 0.22; }
+      50% { opacity: 0.7; }
+      100% { transform: translate(34px, -42px) scale(1.22); opacity: 0.35; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 19, 43, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(251, 191, 36, 0.2));
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 650;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--cyan-bright);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 750;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      background: rgba(56, 189, 248, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 46px 0 30px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(25, 38, 68, 0.86);
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+      font-size: 0.84rem;
+      font-weight: 750;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+    }
+
+    .selected-app-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 18px;
+      padding: 10px 18px;
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 18px;
+      background: rgba(25, 38, 68, 0.82);
+      border: 1px solid var(--border);
+    }
+
+    .selected-app-banner.visible {
+      display: inline-flex;
+    }
+
+    .selected-app-banner img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .selected-app-banner span {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .selected-app-banner strong {
+      color: var(--cyan-bright);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      font-weight: 850;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    h1 .accent {
+      background: linear-gradient(90deg, var(--cyan-bright), var(--amber));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 26px;
+    }
+
+    /* App selector pills */
+    .app-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .app-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(25, 38, 68, 0.78);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .app-pill:hover {
+      border-color: rgba(125, 211, 252, 0.45);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .app-pill.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(56, 189, 248, 0.2));
+      border-color: rgba(56, 189, 248, 0.75);
+      color: var(--text);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18);
+    }
+
+    .app-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-soft);
+    }
+
+    .app-pill.active .app-pill-dot {
+      background: var(--cyan-bright);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .app-pill[data-app="HartPad"].active {
+      border-color: rgba(251, 191, 36, 0.72);
+      background: rgba(251, 191, 36, 0.16);
+      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.16);
+    }
+
+    .app-pill[data-app="HartPad"].active .app-pill-dot {
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .app-pill[data-app="HartQuiz"].active .app-pill-dot,
+    .app-pill[data-app="HartMail"].active .app-pill-dot {
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    /* Info Strip */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 26px 0 30px;
+    }
+
+    .info-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+
+    .info-card-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .info-card-kicker.amber { color: var(--amber); }
+    .info-card-kicker.mint { color: var(--mint); }
+
+    .info-card h2 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .info-card p {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    /* Form Shell */
+    .form-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
+    }
+
+    .form-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 6px 16px;
+    }
+
+    .form-card-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .form-card-sub {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan-bright);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .action-chip:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(125, 211, 252, 0.72);
+    }
+
+    .action-chip.subtle {
+      border-color: var(--border-subtle);
+      background: rgba(30, 41, 59, 0.78);
+      color: var(--text-muted);
+    }
+
+    .action-chip.subtle:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.42);
+    }
+
+    .prefill-note {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin: 0 4px 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      color: #fde68a;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .prefill-note.visible {
+      display: flex;
+    }
+
+    .form-frame-wrap {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .form-frame {
+      display: block;
+      width: 100%;
+      height: 1460px;
+      border: 0;
+      margin: 0;
+    }
+
+    .form-footer-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 0 6px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .form-footer-note a {
+      color: var(--cyan-bright);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .form-footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Terms Summary Card */
+    .terms-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 24px 26px;
+      margin-bottom: 42px;
+    }
+
+    .terms-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .terms-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .terms-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      list-style: none;
+    }
+
+    .terms-list li {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .terms-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--cyan);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .info-grid,
+      .terms-list {
+        grid-template-columns: 1fr;
+      }
+
+      .form-frame {
+        height: 1620px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .form-card {
+        padding: 12px;
+        border-radius: 20px;
+      }
+
+      .form-frame {
+        height: 1750px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="fireflies" aria-hidden="true">
+    <span class="firefly" style="top: 12%; left: 9%; animation-delay: 0s;"></span>
+    <span class="firefly cyan" style="top: 24%; left: 86%; animation-delay: 1.5s;"></span>
+    <span class="firefly mint" style="top: 54%; left: 90%; animation-delay: 2.6s;"></span>
+    <span class="firefly" style="top: 68%; left: 12%; animation-delay: 3.4s;"></span>
+    <span class="firefly cyan" style="top: 84%; left: 76%; animation-delay: 4.1s;"></span>
+  </div>
+
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="hartsoft.html">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4v16M19 4v16M5 12h14" />
+              <circle cx="12" cy="12" r="2.4" fill="#fbbf24" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Hartsoft<span>.us</span></div>
+            <div class="brand-sub">Beta Testing Program</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a class="nav-link" href="hartsoft.html">All Apps</a>
+          <a class="nav-link" href="meowpadtv.html">MeowPad TV</a>
+          <a class="nav-link" href="hartpad.html">HartPad</a>
+          <a class="nav-link" href="hartquiz.html">HartQuiz</a>
+          <a class="nav-link" href="hartmail.html">HartMail</a>
+          <a class="nav-cta" href="#application-form">Apply Now &#8595;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>Early Access &bull; Android &amp; Windows Testing</span>
+      </div>
+
+      <div class="selected-app-banner" id="selectedAppBanner">
+        <img id="selectedAppIcon" src="assets/hartpad-icon.png" alt="" />
+        <span>Applying for: <strong id="selectedAppLabel">Hartsoft.us Apps</strong></span>
+      </div>
+
+      <h1>Help Shape <span class="accent" id="heroAppTitle">Hartsoft.us Apps</span></h1>
+
+      <p class="hero-copy" id="heroAppCopy">
+        Apply to test upcoming releases before launch on Google Play and Windows. Share honest feedback, catch bugs early, and help make every app feel rock solid.
+      </p>
+
+      <div class="app-switcher" role="group" aria-label="Choose app to beta test">
+        <button type="button" class="app-pill active" data-app="">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>All / General</span>
+        </button>
+        <button type="button" class="app-pill" data-app="MeowPad TV">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>MeowPad TV</span>
+        </button>
+        <button type="button" class="app-pill" data-app="HartPad">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>HartPad</span>
+        </button>
+        <button type="button" class="app-pill" data-app="HartQuiz">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>HartQuiz</span>
+        </button>
+        <button type="button" class="app-pill" data-app="HartMail">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>HartMail</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="info-grid" aria-label="Beta program highlights">
+      <article class="info-card">
+        <div class="info-card-kicker">What You Get</div>
+        <h2>Early Access Builds</h2>
+        <p>Try pre-release APK or Google Play closed-testing builds (and Windows previews) before public launch—plus a thank-you license where offered.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-kicker amber">What Helps Most</div>
+        <h2>Honest Bug Reports</h2>
+        <p>Note crashes, layout quirks, device model, Android/Windows version, and how real usage feels (including cat reactions for MeowPad TV!).</p>
+      </article>
+      <article class="info-card">
+        <div class="info-card-kicker mint">Privacy First</div>
+        <h2>No Spam, Ever</h2>
+        <p>Your application details are used strictly to coordinate testing and send build updates—never sold or shared with third parties.</p>
+      </article>
+    </section>
+
+    <section class="form-card" id="application-form" aria-label="Beta tester application form">
+      <div class="form-card-header">
+        <div>
+          <div class="form-card-title" id="formCardTitle">Beta Tester Application</div>
+          <div class="form-card-sub">Fill out the form below to apply—takes about 2 minutes.</div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="action-chip subtle" id="copyShortLinkBtn">
+            <span aria-hidden="true">&#128279;</span>
+            <span>Copy short link</span>
+          </button>
+          <a
+            class="action-chip"
+            id="openExternalLink"
+            href="https://forms.gle/JdW4wsPyVHU8yNiU9"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open in new tab &#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="prefill-note" id="prefillNote" role="status">
+        <span aria-hidden="true">&#9432;</span>
+        <span id="prefillNoteText"></span>
+      </div>
+
+      <div class="form-frame-wrap">
+        <iframe
+          class="form-frame"
+          id="betaFormFrame"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSf6PV7orkV7VgQygemFsaMWKWE6En4SLmQsk4jGFTQokvA3WQ/viewform?embedded=true"
+          title="Hartsoft.us Beta Tester Application Form"
+        >Loading&#8230;</iframe>
+      </div>
+
+      <div class="form-footer-note">
+        <span>Short link: <a href="https://forms.gle/JdW4wsPyVHU8yNiU9" target="_blank" rel="noopener noreferrer">forms.gle/JdW4wsPyVHU8yNiU9</a></span>
+        <span>Trouble loading the embedded form? Use <strong>Open in new tab</strong> above.</span>
+      </div>
+    </section>
+
+    <section class="terms-card" aria-label="Quick beta terms summary">
+      <h2>Quick Beta Testing Notes</h2>
+      <p>Submitting an application doesn't automatically guarantee a spot, and beta software can change quickly while bugs are fixed. Key reminders:</p>
+      <ul class="terms-list">
+        <li>Pre-release software is provided <strong>"as-is"</strong> without warranty; back up important files before testing.</li>
+        <li>Test builds (APKs, installers, and temporary Pro/beta keys) are for <strong>your personal testing only</strong>—please do not redistribute them.</li>
+        <li>You may opt out and uninstall at any time; simply reply if you'd like to leave the tester list.</li>
+        <li>Feedback, bug reports, and logs you send may be used to improve the apps (no passwords or sensitive keys are ever requested).</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Hartsoft.us</strong> &bull; Apps &amp; Utilities by <strong>Jessica Hartmann</strong> &bull; &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="hartsoft.html">Hartsoft.us</a>
+        <a href="meowpadtv.html">MeowPad TV</a>
+        <a href="hartpad.html">HartPad</a>
+        <a href="hartquiz.html">HartQuiz</a>
+        <a href="hartmail.html">HartMail</a>
+        <a href="hartsoft.html#contact">Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var BASE_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf6PV7orkV7VgQygemFsaMWKWE6En4SLmQsk4jGFTQokvA3WQ/viewform?embedded=true";
+      var BASE_DIRECT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf6PV7orkV7VgQygemFsaMWKWE6En4SLmQsk4jGFTQokvA3WQ/viewform";
+      var SHORT_URL = "https://forms.gle/JdW4wsPyVHU8yNiU9";
+
+      // Paste the Google Forms pre-fill field ID for your app selection question here
+      // (Example: "entry.1234567890" — find it via Google Forms 3-dots -> "Get pre-filled link").
+      var APP_ENTRY_ID = "";
+
+      var APP_META = {
+        "MeowPad TV": {
+          title: "MeowPad TV",
+          copy: "Have a curious cat and an Android phone or tablet? Apply to test wildlife Cat TV channels, paw-swipe games, color filters, and the human exit lock.",
+          icon: "assets/meowpadtv-icon.jpg",
+          formValue: "MeowPad TV"
+        },
+        "HartPad": {
+          title: "HartPad",
+          copy: "Help test HartPad's plain-text, code, and Hex editor on Android—tabs, large files, 18 themes, 13+ encodings, and offline reliability.",
+          icon: "assets/hartpad-icon.png",
+          formValue: "HartPad"
+        },
+        "HartQuiz": {
+          title: "HartQuiz",
+          copy: "Apply to preview HartQuiz on Windows—test quiz creation, timers, image questions, grading, and result exports before release.",
+          icon: "assets/hartpad-icon.png",
+          formValue: "HartQuiz"
+        },
+        "HartMail": {
+          title: "HartMail",
+          copy: "Help test HartMail's lightweight Windows SMTP command-line utility across scripts, SSL/TLS providers, attachments, and scheduled tasks.",
+          icon: "assets/hartpad-icon.png",
+          formValue: "HartMail"
+        }
+      };
+
+      function normalizeAppName(raw) {
+        if (!raw) return "";
+        var clean = raw.replace(/\+/g, " ").trim().toLowerCase();
+        if (clean === "meowpad tv" || clean === "meowpadtv") return "MeowPad TV";
+        if (clean === "hartpad") return "HartPad";
+        if (clean === "hartquiz") return "HartQuiz";
+        if (clean === "hartmail") return "HartMail";
+        return "";
+      }
+
+      function encodeFormValue(value) {
+        return encodeURIComponent(value).replace(/%20/g, "+");
+      }
+
+      var frame = document.getElementById("betaFormFrame");
+      var externalLink = document.getElementById("openExternalLink");
+      var heroTitle = document.getElementById("heroAppTitle");
+      var heroCopy = document.getElementById("heroAppCopy");
+      var formCardTitle = document.getElementById("formCardTitle");
+      var selectedBanner = document.getElementById("selectedAppBanner");
+      var selectedIcon = document.getElementById("selectedAppIcon");
+      var selectedLabel = document.getElementById("selectedAppLabel");
+      var prefillNote = document.getElementById("prefillNote");
+      var prefillNoteText = document.getElementById("prefillNoteText");
+      var pills = document.querySelectorAll(".app-pill");
+      var copyBtn = document.getElementById("copyShortLinkBtn");
+
+      var defaultCopy = heroCopy.textContent;
+
+      function applyAppSelection(appKey, updateUrl) {
+        var meta = APP_META[appKey] || null;
+
+        pills.forEach(function (pill) {
+          pill.classList.toggle("active", pill.getAttribute("data-app") === (meta ? appKey : ""));
+        });
+
+        if (meta) {
+          heroTitle.textContent = meta.title;
+          heroCopy.textContent = meta.copy;
+          formCardTitle.textContent = meta.title + " Beta Application";
+          selectedIcon.src = meta.icon;
+          selectedIcon.alt = meta.title + " icon";
+          selectedLabel.textContent = meta.title;
+          selectedBanner.classList.add("visible");
+          document.title = meta.title + " Beta Application — Hartsoft.us";
+        } else {
+          heroTitle.textContent = "Hartsoft.us Apps";
+          heroCopy.textContent = defaultCopy;
+          formCardTitle.textContent = "Beta Tester Application";
+          selectedBanner.classList.remove("visible");
+          document.title = "Beta Tester Application — Hartsoft.us";
+        }
+
+        var nextEmbed = BASE_EMBED_URL;
+        var nextDirect = SHORT_URL;
+        if (meta && APP_ENTRY_ID) {
+          var param = "&usp=pp_url&" + encodeURIComponent(APP_ENTRY_ID) + "=" + encodeFormValue(meta.formValue);
+          nextEmbed = BASE_EMBED_URL + param;
+          nextDirect = BASE_DIRECT_URL + "?usp=pp_url&" + encodeURIComponent(APP_ENTRY_ID) + "=" + encodeFormValue(meta.formValue);
+          prefillNote.classList.remove("visible");
+        } else if (meta) {
+          prefillNoteText.textContent = "Applying for " + meta.title + " — please make sure " + meta.title + " is selected in the form below.";
+          prefillNote.classList.add("visible");
+        } else {
+          prefillNote.classList.remove("visible");
+        }
+
+        if (frame.getAttribute("src") !== nextEmbed) {
+          frame.setAttribute("src", nextEmbed);
+        }
+        externalLink.setAttribute("href", nextDirect);
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (meta) {
+            url.searchParams.set("app", meta.title);
+          } else {
+            url.searchParams.delete("app");
+          }
+          window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+        }
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          applyAppSelection(pill.getAttribute("data-app") || "", true);
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var labelSpan = copyBtn.querySelectorAll("span")[1];
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHORT_URL).then(function () {
+              if (labelSpan) {
+                var old = labelSpan.textContent;
+                labelSpan.textContent = "Copied!";
+                setTimeout(function () { labelSpan.textContent = old; }, 1800);
+              }
+            }).catch(function () {});
+          }
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var initialApp = normalizeAppName(params.get("app") || params.get("product") || "");
+      applyAppSelection(initialApp, false);
+    })();
+  </script>
+</body>
+</html>
