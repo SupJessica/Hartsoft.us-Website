@@ -1401,6 +1401,64 @@
         width: 100%;
       }
     }
+
+    .contact-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    }
+
+    .contact-frame-wrap {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .contact-frame {
+      display: block;
+      width: 100%;
+      height: 1360px;
+      border: 0;
+      margin: 0;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 0 4px;
+      font-size: 0.9rem;
+      color: var(--text-soft, #94a3b8);
+    }
+
+    .contact-meta a {
+      color: var(--cyan-bright, #7dd3fc);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-meta a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .contact-card {
+        padding: 12px;
+        border-radius: 18px;
+      }
+
+      .contact-frame {
+        height: 1460px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1434,6 +1492,7 @@
           <a class="nav-link" href="#windows-utilities">Windows Utilities</a>
           <a class="nav-link" href="#services">Services</a>
           <a class="nav-link" href="#faq">Privacy &amp; FAQ</a>
+          <a class="nav-link" href="#contact">Contact</a>
           <a class="nav-cta" href="#featured-apps">Explore Apps &#8595;</a>
         </div>
       </nav>
@@ -1885,10 +1944,37 @@
         </div>
         <div class="faq-card">
           <h3>Where can I get help or updates?</h3>
-          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details and downloads, or contact Hartsoft support directly.</p>
-          <button type="button" class="secondary-link support-email-btn" style="margin-top:12px;cursor:pointer;font-family:inherit;font-size:0.9rem;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
+          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details and downloads, or send a message using the contact form below.</p>
+          <a href="#contact" class="secondary-link" style="margin-top:12px;display:inline-flex;align-items:center;gap:8px;font-size:0.9rem;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
+            <span>Go to Contact Form</span>
+            <span aria-hidden="true">&#8595;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Get in Touch</div>
+        <h2>Contact Hartsoft.us</h2>
+        <p>Questions, bug reports, beta testing feedback, or general inquiries—send a message right here.</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-frame-wrap">
+          <iframe
+            class="contact-frame"
+            src="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?embedded=true"
+            title="Hartsoft.us Contact Form"
+            loading="lazy"
+          >Loading&#8230;</iframe>
+        </div>
+        <div class="contact-meta">
+          <span>Trouble viewing the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform" target="_blank" rel="noopener noreferrer">Open in a new tab &#8599;</a></span>
+          <button type="button" class="secondary-link support-email-btn" style="cursor:pointer;font-family:inherit;font-size:0.85rem;padding:8px 14px;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
             <span aria-hidden="true">&#9993;&#65039;</span>
-            <span>Click here to email support</span>
+            <span>Email support</span>
           </button>
         </div>
       </div>
@@ -1929,6 +2015,7 @@
         <a href="https://hartpad.hartsoft.us/">HartPad</a>
         <a href="https://hartquiz.hartsoft.us/">HartQuiz</a>
         <a href="https://hartmail.hartsoft.us/">HartMail</a>
+        <a href="#contact">Contact</a>
         <a href="#faq">Support &amp; Privacy</a>
       </div>
     </footer>
