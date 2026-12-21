@@ -3,24 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeowPadTV by Hartsoft.us — Cat TV &amp; Interactive Cat Games</title>
-  <meta name="description" content="MeowPadTV by Hartsoft.us turns your Android phone or tablet into a cat-safe playground with 20 Cat TV wildlife channels and 7 interactive paw games." />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <title>Hartsoft.us — Apps &amp; Utilities by Jessica Hartmann</title>
+  <meta
+    name="description"
+    content="Hartsoft.us creates approachable Android apps, Windows apps, and everyday utilities by Jessica Hartmann—featuring MeowPad TV, HartPad, HartQuiz, and HartMail."
+  />
+  <link rel="icon" type="image/png" href="assets/hartpad-icon.png" />
   <style>
     :root {
       --bg-navy: #0b132b;
       --bg-indigo: #132043;
       --surface: #192644;
       --surface-elevated: #22335a;
+      --surface-soft: rgba(25, 38, 68, 0.78);
       --cyan: #38bdf8;
       --cyan-bright: #7dd3fc;
       --amber: #fbbf24;
       --mint: #34d399;
       --coral: #fb7185;
+      --violet: #a78bfa;
       --text: #f8fafc;
       --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
       --border: rgba(125, 211, 252, 0.22);
+      --border-amber: rgba(251, 191, 36, 0.34);
       --border-subtle: rgba(255, 255, 255, 0.1);
+      --shadow-card: 0 24px 54px rgba(0, 0, 0, 0.42);
     }
 
     * {
@@ -40,9 +48,10 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 24%, rgba(251, 191, 36, 0.12), transparent 38%),
-        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-indigo) 55%, #0a1126 100%);
+        radial-gradient(circle at 16% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(251, 191, 36, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 68%, rgba(52, 211, 153, 0.08), transparent 44%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-indigo) 54%, #0a1126 100%);
       overflow-x: hidden;
       line-height: 1.55;
     }
@@ -72,23 +81,34 @@
       box-shadow: 0 0 14px 4px rgba(125, 211, 252, 0.45);
     }
 
+    .firefly.mint {
+      background: var(--mint);
+      box-shadow: 0 0 14px 4px rgba(52, 211, 153, 0.38);
+    }
+
     @keyframes drift {
-      0% { transform: translate(0, 0) scale(0.9); opacity: 0.25; }
+      0% { transform: translate(0, 0) scale(0.9); opacity: 0.22; }
       50% { opacity: 0.7; }
-      100% { transform: translate(36px, -44px) scale(1.25); opacity: 0.35; }
+      100% { transform: translate(34px, -42px) scale(1.22); opacity: 0.35; }
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header */
+    /* Header & Nav */
     header {
-      padding: 20px 0;
+      padding: 20px 0 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(11, 19, 43, 0.88) 0%, rgba(11, 19, 43, 0.65) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .nav {
@@ -106,90 +126,199 @@
       color: var(--text);
     }
 
-    .brand-logo {
-      width: 48px;
-      height: 48px;
+    .brand-mark {
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
-      object-fit: cover;
-      border: 1.5px solid var(--border);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 28% 28%, rgba(56, 189, 248, 0.3), rgba(11, 19, 43, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.2rem;
-      font-weight: 800;
+      font-size: 1.22rem;
+      font-weight: 850;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      line-height: 1.08;
+    }
+
+    .brand-title span {
+      color: var(--cyan-bright);
     }
 
     .brand-sub {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      color: var(--cyan);
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 6px;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: var(--cyan-bright);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 750;
+      font-size: 0.88rem;
       transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .nav-cta:hover {
-      background: rgba(56, 189, 248, 0.24);
+      background: rgba(56, 189, 248, 0.26);
       transform: translateY(-1px);
     }
 
-    .nav-cta.disabled {
+    /* Buttons */
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      color: #061024;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(56, 189, 248, 0.46);
+      filter: brightness(1.05);
+    }
+
+    .amber-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: #1c1303;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 12px 30px rgba(251, 191, 36, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .amber-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(251, 191, 36, 0.4);
+      filter: brightness(1.05);
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(25, 38, 68, 0.72);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .secondary-link:hover {
+      background: rgba(34, 51, 90, 0.92);
+      border-color: rgba(125, 211, 252, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(30, 41, 59, 0.65);
-      border-color: rgba(148, 163, 184, 0.3);
-      color: #94a3b8;
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
       cursor: not-allowed;
-      pointer-events: none;
+      user-select: none;
+      opacity: 0.78;
     }
 
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
-      gap: 48px;
-      padding: 36px 0 64px;
+      gap: 44px;
+      padding: 52px 0 60px;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 14px 6px 8px;
+      padding: 7px 15px;
       border-radius: 999px;
-      background: rgba(25, 38, 68, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(25, 38, 68, 0.88);
+      border: 1px solid var(--border-amber);
       color: var(--amber);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 20px;
+      font-size: 0.84rem;
+      font-weight: 750;
+      margin-bottom: 18px;
     }
 
-    .hero-badge img {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      object-fit: cover;
+    .hero-badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
     }
 
     h1 {
-      font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+      font-size: clamp(2.3rem, 4.7vw, 3.55rem);
       font-weight: 850;
-      line-height: 1.08;
+      line-height: 1.07;
       letter-spacing: -0.03em;
       margin-bottom: 18px;
     }
@@ -202,106 +331,33 @@
     }
 
     .hero-copy {
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       color: var(--text-muted);
-      max-width: 540px;
-      margin-bottom: 28px;
+      max-width: 550px;
+      margin-bottom: 26px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .play-button {
-      display: inline-flex;
-      align-items: center;
       gap: 14px;
-      padding: 14px 26px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-      color: #061024;
-      text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .play-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.48);
-      filter: brightness(1.05);
-    }
-
-    .play-button.disabled {
-      background: linear-gradient(135deg, #334155 0%, #475569 100%);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      box-shadow: none;
-      cursor: not-allowed;
-      opacity: 0.78;
-      user-select: none;
-    }
-
-    .play-button.disabled:hover {
-      transform: none;
-      box-shadow: none;
-      filter: none;
-    }
-
-    .play-button-text {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-      line-height: 1.15;
-    }
-
-    .play-button-small {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
-    }
-
-    .play-button-big {
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-    }
-
-    .secondary-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 20px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: rgba(25, 38, 68, 0.65);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      transition: background 0.2s ease;
-    }
-
-    .secondary-link:hover {
-      background: rgba(34, 51, 90, 0.9);
+      margin-bottom: 24px;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
     .hero-meta span {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .dot {
@@ -311,93 +367,173 @@
       background: var(--mint);
     }
 
-    /* Hero visual showcase */
+    .dot.cyan { background: var(--cyan); }
+    .dot.amber { background: var(--amber); }
+
+    /* Hero showcase grid */
     .hero-showcase {
       position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .hero-app-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(34, 51, 90, 0.92), rgba(19, 32, 67, 0.94));
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: var(--text);
       display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 440px;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .logo-spotlight {
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      z-index: 3;
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--cyan), var(--amber));
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
-      transform: rotate(-6deg);
+    .hero-app-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(125, 211, 252, 0.62);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.54);
     }
 
-    .logo-spotlight img {
+    .hero-app-card.featured-amber {
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .hero-app-card.featured-amber:hover {
+      border-color: rgba(251, 191, 36, 0.72);
+    }
+
+    .hero-card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .hero-card-icon.round {
+      border-radius: 50%;
+    }
+
+    .hero-card-icon img {
       width: 100%;
       height: 100%;
-      border-radius: 18px;
       object-fit: cover;
       display: block;
     }
 
-    .phone-frame {
-      border-radius: 28px;
-      padding: 8px;
-      background: linear-gradient(160deg, rgba(125, 211, 252, 0.35), rgba(25, 38, 68, 0.95));
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.55);
-      transition: transform 0.25s ease;
+    .hero-card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
     }
 
-    .phone-frame img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      border-radius: 22px;
-      background: var(--bg-navy);
+    .hero-card-tag.amber { color: var(--amber); }
+    .hero-card-tag.mint { color: var(--mint); }
+
+    .hero-card-title {
+      font-size: 1.24rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
     }
 
-    .phone-main {
-      width: 235px;
-      z-index: 2;
+    .hero-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
-    .phone-back {
-      width: 205px;
-      margin-left: -48px;
-      margin-top: 44px;
-      z-index: 1;
-      opacity: 0.94;
-      transform: rotate(5deg);
+    .hero-card-link {
+      margin-top: auto;
+      font-size: 0.85rem;
+      font-weight: 750;
+      color: var(--cyan-bright);
     }
 
-    /* Section Header */
+    .hero-app-card.featured-amber .hero-card-link {
+      color: var(--amber);
+    }
+
+    .hero-mini-bar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(25, 38, 68, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-mini-bar strong {
+      color: var(--text);
+    }
+
+    .mini-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 19, 43, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .mini-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+    }
+
+    /* Sections */
     .section {
-      padding: 44px 0 64px;
+      padding: 48px 0 56px;
     }
 
     .section-header {
       text-align: center;
-      max-width: 640px;
+      max-width: 700px;
       margin: 0 auto 38px;
     }
 
     .section-kicker {
       color: var(--cyan);
       font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 8px;
     }
 
+    .section-kicker.amber { color: var(--amber); }
+    .section-kicker.mint { color: var(--mint); }
+
     h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
+      font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+      font-weight: 850;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
+      line-height: 1.16;
     }
 
     .section-header p {
@@ -405,86 +541,601 @@
       font-size: 1rem;
     }
 
-    /* Screenshots Grid */
-    .screenshots-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .shot-card {
-      background: rgba(25, 38, 68, 0.72);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      padding: 14px;
+    /* Flagship App Spotlight Cards */
+    .spotlight-stack {
       display: flex;
       flex-direction: column;
+      gap: 28px;
+    }
+
+    .app-spotlight-card {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), transparent 54%),
+        rgba(25, 38, 68, 0.88);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .app-spotlight-card.hartpad-card {
+      background:
+        radial-gradient(circle at top left, rgba(251, 191, 36, 0.12), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.12), transparent 50%),
+        rgba(25, 38, 68, 0.9);
+      border-color: rgba(251, 191, 36, 0.3);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .app-header-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .app-icon-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-bright));
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.3);
+      flex-shrink: 0;
+    }
+
+    .app-icon-rounded {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      box-shadow: 0 12px 26px rgba(251, 191, 36, 0.24);
+      flex-shrink: 0;
+    }
+
+    .app-icon-circle img,
+    .app-icon-rounded img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-icon-circle img { border-radius: 50%; }
+    .app-icon-rounded img { border-radius: 17px; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--mint);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .app-tag.amber {
+      color: var(--amber);
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+
+    .app-tag.cyan {
+      color: var(--cyan-bright);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .app-name {
+      font-size: 1.7rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .app-subtitle {
+      color: var(--cyan-bright);
+      font-size: 0.94rem;
+      font-weight: 650;
+    }
+
+    .app-subtitle.amber {
+      color: var(--amber);
+    }
+
+    .app-description {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 19, 43, 0.68);
+      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    .app-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* MeowPad TV Preview Strip */
+    .app-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .shot-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
-    }
-
-    .shot-image-wrap {
-      border-radius: 18px;
+    .mini-shot {
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
       background: var(--bg-navy);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
-    .shot-image-wrap img {
+    .mini-shot:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan-bright);
+    }
+
+    .mini-shot img {
       width: 100%;
       aspect-ratio: 9 / 16;
       object-fit: cover;
       display: block;
     }
 
-    .shot-title {
-      font-weight: 800;
-      font-size: 1.02rem;
-      color: var(--text);
-      margin-bottom: 3px;
+    /* Interactive HartPad Showcase Mockup */
+    .hartpad-preview-panel {
+      background: rgba(11, 19, 43, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .shot-desc {
-      font-size: 0.88rem;
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(11, 19, 43, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      align-self: flex-start;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: var(--cyan-bright);
+    }
+
+    .editor-mock {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .editor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      font-size: 0.76rem;
+      font-weight: 750;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+      gap: 8px;
+    }
+
+    .editor-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .editor-tab {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      opacity: 0.65;
+      white-space: nowrap;
+    }
+
+    .editor-tab.active {
+      opacity: 1;
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .editor-body {
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      line-height: 1.58;
+      min-height: 162px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .editor-statusbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      font-size: 0.7rem;
+      opacity: 0.78;
+      border-top: 1px solid rgba(128, 128, 128, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .swatch-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 650;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-group-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .theme-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .theme-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-swatch.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.45);
+      transform: scale(1.1);
+    }
+
+    .font-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .font-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(25, 38, 68, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .font-pill:hover {
+      color: var(--text);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .font-pill.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* HartPad Deep Dive Grid (Free vs Pro + Highlights + 20 Icon Styles) */
+    .hartpad-details-wrap {
+      margin-top: 22px;
+      background: rgba(17, 27, 54, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hartpad-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hp-mini-card {
+      background: rgba(25, 38, 68, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .hp-mini-card h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .hp-mini-card p {
+      font-size: 0.84rem;
       color: var(--text-muted);
       line-height: 1.45;
     }
 
-    /* Feature Highlights */
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 19, 43, 0.65);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.89rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .compare-table th {
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan-bright);
+      background: rgba(25, 38, 68, 0.65);
+    }
+
+    .compare-table th.pro-col {
+      color: var(--amber);
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check-yes { color: var(--mint); font-weight: 800; }
+    .check-pro { color: var(--amber); font-weight: 800; }
+    .check-dash { color: var(--text-soft); }
+
+    .icon-gallery-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .icon-gallery-head h4 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .icon-gallery-head span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .icon-gallery {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .icon-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .icon-name {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* Windows Apps & Utilities Grid */
+    .windows-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .utility-card {
+      background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%),
+        rgba(25, 38, 68, 0.86);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .utility-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.5);
+    }
+
+    .utility-card.mail-card {
+      background:
+        radial-gradient(circle at top right, rgba(52, 211, 153, 0.12), transparent 55%),
+        rgba(25, 38, 68, 0.86);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .utility-card.mail-card:hover {
+      border-color: rgba(52, 211, 153, 0.58);
+    }
+
+    .utility-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .utility-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(11, 19, 43, 0.9));
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      flex-shrink: 0;
+    }
+
+    .utility-icon.mint {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.25), rgba(11, 19, 43, 0.9));
+      border-color: rgba(52, 211, 153, 0.5);
+    }
+
+    .utility-title {
+      font-size: 1.4rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    .utility-former {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .utility-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .utility-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .utility-list li::before {
+      content: "✦";
+      color: var(--cyan-bright);
+      font-size: 0.78rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .mail-card .utility-list li::before {
+      color: var(--mint);
+    }
+
+    /* Services & Creator Section */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      margin-top: 48px;
     }
 
     .feature-card {
-      background: rgba(25, 38, 68, 0.72);
+      background: rgba(25, 38, 68, 0.74);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 22px;
+      padding: 24px;
     }
 
     .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       margin-bottom: 14px;
     }
 
-    .feature-icon.cyan { background: rgba(56, 189, 248, 0.16); color: var(--cyan); }
+    .feature-icon.cyan { background: rgba(56, 189, 248, 0.16); color: var(--cyan-bright); }
     .feature-icon.amber { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
     .feature-icon.mint { background: rgba(52, 211, 153, 0.16); color: var(--mint); }
+    .feature-icon.violet { background: rgba(167, 139, 250, 0.16); color: var(--violet); }
 
     .feature-card h3 {
       font-size: 1.08rem;
@@ -497,10 +1148,66 @@
       color: var(--text-muted);
     }
 
-    /* Bottom CTA Card */
+    .creator-card {
+      margin-top: 24px;
+      background:
+        radial-gradient(circle at left center, rgba(251, 191, 36, 0.12), transparent 45%),
+        rgba(25, 38, 68, 0.84);
+      border: 1px solid var(--border-amber);
+      border-radius: 26px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .creator-info {
+      max-width: 680px;
+    }
+
+    .creator-info h3 {
+      font-size: 1.3rem;
+      font-weight: 850;
+      margin-bottom: 8px;
+    }
+
+    .creator-info p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* FAQ Grid */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .faq-card {
+      background: rgba(25, 38, 68, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+
+    .faq-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .faq-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Bottom CTA Banner */
     .cta-banner {
-      margin: 16px 0 48px;
-      padding: 40px 28px;
+      margin: 16px 0 46px;
+      padding: 44px 28px;
       border-radius: 30px;
       text-align: center;
       background:
@@ -509,41 +1216,61 @@
       border: 1px solid var(--border);
     }
 
-    .cta-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      margin-bottom: 16px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    .cta-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .cta-banner h2 {
-      margin-bottom: 8px;
+    .cta-icons img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
     }
+
+    .cta-icons img.paw { border-radius: 50%; border-color: var(--cyan); }
+    .cta-icons img.pad { border-radius: 16px; border-color: var(--amber); }
+
+    .cta-banner h2 { margin-bottom: 8px; }
 
     .cta-banner p {
       color: var(--text-muted);
-      max-width: 520px;
+      max-width: 580px;
       margin: 0 auto 24px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 26px 0 36px;
+      padding: 28px 0 40px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       color: var(--text-muted);
       font-size: 0.9rem;
     }
 
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
     footer a {
-      color: var(--cyan);
+      color: var(--cyan-bright);
       font-weight: 700;
       text-decoration: none;
     }
@@ -552,11 +1279,11 @@
       text-decoration: underline;
     }
 
-    /* Lightbox modal */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       background: rgba(5, 9, 20, 0.86);
       backdrop-filter: blur(8px);
       display: none;
@@ -565,13 +1292,11 @@
       padding: 24px;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-inner {
       position: relative;
-      max-width: 400px;
+      max-width: 390px;
       width: 100%;
       text-align: center;
     }
@@ -606,12 +1331,17 @@
     }
 
     /* Responsive */
-    @media (max-width: 960px) {
-      .hero {
+    @media (max-width: 1000px) {
+      .hero,
+      .app-spotlight-card,
+      .app-spotlight-card.hartpad-card,
+      .windows-grid {
         grid-template-columns: 1fr;
+      }
+
+      .hero {
         text-align: center;
-        gap: 36px;
-        padding-top: 20px;
+        padding-top: 34px;
       }
 
       .hero-copy {
@@ -624,39 +1354,51 @@
         justify-content: center;
       }
 
-      .screenshots-grid {
+      .hartpad-mini-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .features-grid {
+      .icon-gallery {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .features-grid,
+      .faq-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 560px) {
-      .nav-cta {
+    @media (max-width: 640px) {
+      .nav-link {
         display: none;
       }
 
-      .phone-main {
-        width: 195px;
-      }
-
-      .phone-back {
-        width: 170px;
-        margin-left: -40px;
-      }
-
-      .logo-spotlight {
-        left: 0;
-        width: 68px;
-        height: 68px;
-      }
-
-      .screenshots-grid {
+      .hero-showcase {
         grid-template-columns: 1fr;
-        max-width: 340px;
-        margin: 0 auto;
+      }
+
+      .app-spotlight-card,
+      .app-spotlight-card.hartpad-card,
+      .utility-card,
+      .hartpad-details-wrap,
+      .creator-card {
+        padding: 22px 18px;
+      }
+
+      .hartpad-mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .hero-actions .primary-button,
+      .hero-actions .secondary-link,
+      .app-actions .primary-button,
+      .app-actions .amber-button,
+      .app-actions .secondary-link {
+        width: 100%;
       }
     }
 
@@ -706,7 +1448,7 @@
     .contact-modal-header p {
       margin: 2px 0 0;
       font-size: 0.88rem;
-      color: #94a3b8;
+      color: var(--text-soft, #94a3b8);
     }
 
     .contact-modal-close {
@@ -753,11 +1495,11 @@
       margin-top: 12px;
       padding: 0 4px;
       font-size: 0.88rem;
-      color: #94a3b8;
+      color: var(--text-soft, #94a3b8);
     }
 
     .contact-meta a {
-      color: #7dd3fc;
+      color: var(--cyan-bright, #7dd3fc);
       font-weight: 700;
       text-decoration: none;
     }
@@ -785,183 +1527,542 @@
 </head>
 <body>
   <div class="fireflies" aria-hidden="true">
-    <span class="firefly" style="top: 14%; left: 10%; animation-delay: 0s;"></span>
-    <span class="firefly cyan" style="top: 28%; left: 82%; animation-delay: 1.8s;"></span>
-    <span class="firefly" style="top: 56%; left: 18%; animation-delay: 3.1s;"></span>
-    <span class="firefly cyan" style="top: 72%; left: 88%; animation-delay: 4.5s;"></span>
-    <span class="firefly" style="top: 84%; left: 42%; animation-delay: 2.2s;"></span>
+    <span class="firefly" style="top: 10%; left: 8%; animation-delay: 0s;"></span>
+    <span class="firefly cyan" style="top: 22%; left: 84%; animation-delay: 1.6s;"></span>
+    <span class="firefly mint" style="top: 46%; left: 92%; animation-delay: 2.8s;"></span>
+    <span class="firefly" style="top: 58%; left: 12%; animation-delay: 3.4s;"></span>
+    <span class="firefly cyan" style="top: 76%; left: 80%; animation-delay: 4.1s;"></span>
+    <span class="firefly" style="top: 88%; left: 36%; animation-delay: 2.1s;"></span>
   </div>
 
-  <div class="container">
-    <header>
+  <header>
+    <div class="container">
       <nav class="nav" aria-label="Primary">
         <a class="brand" href="#top">
-          <img class="brand-logo" src="assets/logo.jpg" alt="MeowPadTV app logo" />
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 4v16M19 4v16M5 12h14" />
+              <circle cx="12" cy="12" r="2.4" fill="#fbbf24" stroke="none" />
+            </svg>
+          </div>
           <div>
-            <div class="brand-title">MeowPadTV</div>
-            <div class="brand-sub">by Hartsoft.us</div>
+            <div class="brand-title">Hartsoft<span>.us</span></div>
+            <div class="brand-sub">by Jessica Hartmann</div>
           </div>
         </a>
-        <span class="nav-cta disabled" aria-disabled="true">
-          Coming Soon on Google Play
-        </span>
-      </nav>
-    </header>
 
-    <main id="top">
-      <section class="hero">
-        <div>
-          <div class="hero-badge">
-            <img src="assets/logo.jpg" alt="" />
-            <span>Cat-Safe Android TV &amp; Toy Launcher &bull; Coming Soon</span>
+        <div class="nav-links">
+          <a class="nav-link" href="#featured-apps">Android Apps</a>
+          <a class="nav-link" href="#windows-utilities">Windows Utilities</a>
+          <a class="nav-link" href="#services">Services</a>
+          <a class="nav-link" href="#faq">Privacy &amp; FAQ</a>
+          <a class="nav-link" href="#contact" data-open-contact="true">Contact</a>
+          <a class="nav-cta" href="#featured-apps">Explore Apps &#8595;</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Hartsoft.us &bull; Apps &amp; Utilities by Jessica Hartmann</span>
+        </div>
+
+        <h1>Cool, Thoughtful Apps Made at <span class="accent">Hartsoft.us</span></h1>
+
+        <p class="hero-copy">
+          Welcome to the home of independent Android apps, Windows software, and handy everyday utilities created by Jessica Hartmann. From joyful playgrounds for curious cats to clean, clutter-free tools you actually enjoy using.
+        </p>
+
+        <div class="hero-actions">
+          <a class="primary-button" href="#featured-apps">
+            <span>See Featured Apps</span>
+            <span aria-hidden="true">&#8595;</span>
+          </a>
+          <a class="secondary-link" href="#windows-utilities">
+            <span>Windows Utilities</span>
+            <span aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><i class="dot" aria-hidden="true"></i> Android Apps</span>
+          <span><i class="dot cyan" aria-hidden="true"></i> Windows Apps &amp; Utilities</span>
+          <span><i class="dot amber" aria-hidden="true"></i> No Ads &bull; No Subscriptions</span>
+        </div>
+      </div>
+
+      <div class="hero-showcase" aria-label="Featured Hartsoft.us apps">
+        <a class="hero-app-card" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+          <div class="hero-card-icon round">
+            <img src="assets/meowpadtv-icon.jpg" alt="MeowPad TV icon" />
+          </div>
+          <span class="hero-card-tag amber">Android App &bull; Coming Soon</span>
+          <div class="hero-card-title">MeowPad TV</div>
+          <p class="hero-card-desc">Cat-safe wildlife TV, paw-swipe chase games, soothing music, and a human safety lock.</p>
+          <span class="hero-card-link">Visit MeowPad TV &#8599;</span>
+        </a>
+
+        <a class="hero-app-card featured-amber" href="https://hartpad.hartsoft.us/">
+          <div class="hero-card-icon">
+            <img src="assets/hartpad-icon.png" alt="HartPad icon" />
+          </div>
+          <span class="hero-card-tag amber">Android App &bull; Coming Soon</span>
+          <div class="hero-card-title">HartPad</div>
+          <p class="hero-card-desc">Fast, offline plain-text, code &amp; hex editor with 18 themes, 6 fonts, and zero clutter.</p>
+          <span class="hero-card-link">Visit HartPad &#8599;</span>
+        </a>
+
+        <div class="hero-mini-bar">
+          <div><strong>Also for Windows:</strong> Handy desktop apps &amp; utilities</div>
+          <div class="mini-pills">
+            <a class="mini-pill" href="https://hartquiz.hartsoft.us/">HartQuiz &rarr;</a>
+            <a class="mini-pill" href="https://hartmail.hartsoft.us/">HartMail &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Android Apps -->
+    <section id="featured-apps" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Featured Products</div>
+        <h2>Main Apps for Android</h2>
+        <p>Two signature apps built with warmth, polish, and practical features—designed to stay fast, friendly, and respectful of your privacy.</p>
+      </div>
+
+      <div class="spotlight-stack">
+        <!-- MeowPad TV Spotlight -->
+        <article class="app-spotlight-card">
+          <div>
+            <div class="app-header-row">
+              <div class="app-icon-circle">
+                <img src="assets/meowpadtv-icon.jpg" alt="MeowPad TV paw emblem" />
+              </div>
+              <div>
+                <div class="badge-row">
+                  <span class="app-tag amber">Coming Soon</span>
+                  <span class="app-tag cyan">9 Languages</span>
+                </div>
+                <h3 class="app-name">MeowPad TV</h3>
+                <div class="app-subtitle">Cat-Safe TV Channels &amp; Interactive Toy Launcher</div>
+              </div>
+            </div>
+
+            <p class="app-description">
+              Turn any Android phone or tablet into a bright, paw-friendly playground for curious cats. MeowPad TV brings together wildlife video channels, playful touchscreen games, gentle background music, and a human-only exit lock so cats stay right inside the fun.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">Wildlife Cat TV Channels</span>
+              <span class="chip">11 Interactive Paw Games</span>
+              <span class="chip">Music &amp; Bird Sounds Mixer</span>
+              <span class="chip">Human Safety Exit Lock</span>
+              <span class="chip">Optional Cat-Eyes Mode</span>
+            </div>
+
+            <div class="app-actions">
+              <a class="primary-button" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+                <span>Visit MeowPad TV</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <span class="btn-disabled" aria-disabled="true">
+                <span>Google Play &bull; Coming Soon</span>
+              </span>
+            </div>
           </div>
 
-          <h1>Keep Your Cat Entertained with <span class="accent">MeowPadTV</span></h1>
+          <div class="app-preview-strip">
+            <div class="mini-shot" tabindex="0" data-img="assets/screenshot-home.jpg" data-caption="MeowPad TV — Animated home launcher with oversized cat-friendly buttons">
+              <img src="assets/screenshot-home.jpg" alt="MeowPad TV home screen" loading="lazy" />
+            </div>
+            <div class="mini-shot" tabindex="0" data-img="assets/screenshot-cattv.jpg" data-caption="MeowPad TV — Full-screen wildlife Cat TV channels with paw-tap sparkles">
+              <img src="assets/screenshot-cattv.jpg" alt="MeowPad TV Cat TV channel" loading="lazy" />
+            </div>
+            <div class="mini-shot" tabindex="0" data-img="assets/screenshot-koi.jpg" data-caption="MeowPad TV — Interactive Koi Pond with water ripples">
+              <img src="assets/screenshot-koi.jpg" alt="MeowPad TV Koi Pond game" loading="lazy" />
+            </div>
+            <div class="mini-shot" tabindex="0" data-img="assets/screenshot-toys.jpg" data-caption="MeowPad TV — More paw games including Yarn Bounce, Mouse Peek & Purr Piano">
+              <img src="assets/screenshot-toys.jpg" alt="MeowPad TV games screen" loading="lazy" />
+            </div>
+          </div>
+        </article>
 
-          <p class="hero-copy">
-            Turn any Android phone or tablet into a bright, paw-friendly playground featuring 20 looping wildlife Cat TV channels with natural sounds and 7 interactive chase games.
+        <!-- HartPad Spotlight -->
+        <div>
+          <article class="app-spotlight-card hartpad-card">
+            <div>
+              <div class="app-header-row">
+                <div class="app-icon-rounded">
+                  <img src="assets/hartpad-icon.png" alt="HartPad app icon" />
+                </div>
+                <div>
+                  <div class="badge-row">
+                    <span class="app-tag amber">Coming Soon</span>
+                    <span class="app-tag amber">One-Time Pro Unlock &bull; No Subscriptions</span>
+                    <span class="app-tag cyan">Offline &amp; Ad-Free</span>
+                  </div>
+                  <h3 class="app-name">HartPad</h3>
+                  <div class="app-subtitle amber">Clean Plain-Text, Code &amp; Hex Editor for Android</div>
+                </div>
+              </div>
+
+              <p class="app-description">
+                A fast, distraction-free notepad for Android—built for everyday notes, huge log files, scripts, and raw bytes. Enjoy classic desktop-notepad reliability paired with rich themes, smart file recovery, and optional one-time Pro extras with zero accounts or clutter.
+              </p>
+
+              <div class="chip-row">
+                <span class="chip">Hex Editor Mode</span>
+                <span class="chip">18 Custom Themes</span>
+                <span class="chip">6 Handpicked Fonts</span>
+                <span class="chip">Large Files (25 MB+)</span>
+                <span class="chip">Auto-Save &amp; Recovery</span>
+                <span class="chip">13+ Text Encodings</span>
+                <span class="chip">9 Languages</span>
+              </div>
+
+              <div class="app-actions">
+                <a class="amber-button" href="https://hartpad.hartsoft.us/">
+                  <span>Visit HartPad</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <span class="btn-disabled" aria-disabled="true">
+                  <span>Google Play &bull; Coming Soon</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive Theme & Font Preview -->
+            <div class="hartpad-preview-panel" aria-label="Interactive HartPad theme and font preview">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div class="mode-switch" role="tablist" aria-label="Preview mode">
+                  <button class="mode-btn active" type="button" data-mode="text" role="tab" aria-selected="true">Text Mode</button>
+                  <button class="mode-btn" type="button" data-mode="hex" role="tab" aria-selected="false">Pro Hex View</button>
+                </div>
+                <span id="activeThemeName" style="font-size:0.8rem;font-weight:750;color:var(--amber);">Nordic Frost</span>
+              </div>
+
+              <div class="editor-mock" id="editorMock">
+                <div class="editor-topbar" id="editorTopbar">
+                  <div class="editor-tabs">
+                    <span class="editor-tab active">notes.txt</span>
+                    <span class="editor-tab">recipe.md</span>
+                    <span class="editor-tab">data.bin</span>
+                  </div>
+                  <span id="editorTopRight">UTF-8</span>
+                </div>
+                <div class="editor-body" id="editorBody"></div>
+                <div class="editor-statusbar" id="editorStatusbar">
+                  <span id="statusLeft">Ln 4, Col 12 &bull; 18 words</span>
+                  <span id="statusRight">Wrap: On &bull; Offline</span>
+                </div>
+              </div>
+
+              <div class="swatch-label-row">
+                <span>Try all 18 built-in themes (9 Light + 9 Dark)</span>
+              </div>
+              <div class="swatch-group-grid" id="themeSwatches"></div>
+
+              <div class="swatch-label-row" style="margin-top:2px;">
+                <span>Try 6 fonts (size 10–32, weights &amp; spacing)</span>
+              </div>
+              <div class="font-pills" id="fontPills"></div>
+            </div>
+          </article>
+
+          <!-- Compact HartPad Highlights, Free vs Pro & 20 Icon Styles -->
+          <div class="hartpad-details-wrap">
+            <div class="hartpad-mini-grid">
+              <div class="hp-mini-card">
+                <h4>Effortless Editing &amp; Search</h4>
+                <p>Undo/Redo, date &amp; time stamps, subtle line numbers, live counts, and smart Find &amp; Replace with whole-word and pattern matching.</p>
+              </div>
+              <div class="hp-mini-card">
+                <h4>Encodings &amp; Huge Files</h4>
+                <p>Open 25 MB+ files smoothly in paged sections without crashes, with automatic detection across 13+ international text encodings.</p>
+              </div>
+              <div class="hp-mini-card">
+                <h4>Auto-Save &amp; Recovery</h4>
+                <p>Configurable auto-save (1–60 min), instant draft backups when you step away, and friendly crash-recovery prompts on restart.</p>
+              </div>
+              <div class="hp-mini-card">
+                <h4>9 Languages &amp; Any Screen</h4>
+                <p>Designed for phones, foldables, and tablets—built in English, Español, Português, Italiano, Français, Deutsch, 日本語, 한국어, and 简体中文.</p>
+              </div>
+            </div>
+
+            <div class="compare-table-wrap">
+              <table class="compare-table" aria-label="HartPad Free vs Pro comparison">
+                <thead>
+                  <tr>
+                    <th>HartPad Feature</th>
+                    <th>Free Version</th>
+                    <th class="pro-col">HartPad Pro (One-Time Unlock)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Plain-text editing, Find &amp; Replace, Undo/Redo &amp; live status bar</td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                  </tr>
+                  <tr>
+                    <td>18 Custom Themes, 6 Fonts, 13+ Encodings &amp; 9 Languages</td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                  </tr>
+                  <tr>
+                    <td>Large file paging (25 MB+), Auto-Save &amp; Crash Recovery</td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                    <td><span class="check-yes">&#10003; Included</span></td>
+                  </tr>
+                  <tr>
+                    <td>Synced Hex Editor Mode (side-by-side bytes &amp; text, insert/overwrite)</td>
+                    <td><span class="check-dash">&mdash;</span></td>
+                    <td><span class="check-pro">&#9733; Unlocked</span></td>
+                  </tr>
+                  <tr>
+                    <td>Multi-Tab Mode (Save All, Close All &amp; cross-tab search)</td>
+                    <td><span class="check-dash">&mdash;</span></td>
+                    <td><span class="check-pro">&#9733; Unlocked</span></td>
+                  </tr>
+                  <tr>
+                    <td>Automatic Syntax Highlighting (25+ code &amp; note formats)</td>
+                    <td><span class="check-dash">&mdash;</span></td>
+                    <td><span class="check-pro">&#9733; Unlocked</span></td>
+                  </tr>
+                  <tr>
+                    <td>20 Custom Launcher Icons &amp; Automatic File Backups</td>
+                    <td><span class="check-dash">&mdash;</span></td>
+                    <td><span class="check-pro">&#9733; Unlocked</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <div class="icon-gallery-head">
+                <h4>20 Handcrafted HartPad Icon Styles (Pro)</h4>
+                <span>Personalize your home screen with your favorite look</span>
+              </div>
+              <div class="icon-gallery" id="iconGallery"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Windows Apps & Utilities -->
+    <section id="windows-utilities" class="section">
+      <div class="section-header">
+        <div class="section-kicker mint">Desktop Software</div>
+        <h2>Windows Apps &amp; Utilities</h2>
+        <p>Practical Windows programs created by Jessica Hartmann to make quizzes, testing, and everyday email tasks straightforward and reliable.</p>
+      </div>
+
+      <div class="windows-grid">
+        <article class="utility-card">
+          <div class="utility-header">
+            <div class="utility-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="3" />
+                <path d="M8 8h8M8 12h5" />
+                <path d="M9 16.5l2 2 4-4" stroke="#fbbf24" />
+              </svg>
+            </div>
+            <div>
+              <div class="badge-row" style="margin-bottom:4px;">
+                <span class="app-tag cyan">Windows App</span>
+                <span class="app-tag amber">Coming Soon</span>
+              </div>
+              <h3 class="utility-title">HartQuiz</h3>
+              <div class="utility-former">Formerly EZQuizTaker &bull; Quiz Builder &amp; Player</div>
+            </div>
+          </div>
+
+          <p class="app-description" style="margin-bottom:0;">
+            Easily create, share, and run multiple-choice quizzes for classrooms, workplaces, training sessions, or trivia fun—complete with images, timers, and shareable results.
           </p>
 
-          <div class="hero-actions">
-            <span class="play-button disabled" aria-disabled="true">
-              <svg width="26" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.6 13.7l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1zM16.3 15.6L13.1 12.4 3.7 21.8c.3.4.9.4 1.6 0l11-6.2zM16.3 8.4l-11-6.2c-.7-.4-1.3-.4-1.6 0l9.4 9.4 3.2-3.2z"/>
-              </svg>
-              <span class="play-button-text">
-                <span class="play-button-small">Coming Soon on</span>
-                <span class="play-button-big">Google Play</span>
-              </span>
-            </span>
+          <ul class="utility-list">
+            <li>Build quizzes with up to 3,000 questions and up to 6 choices each</li>
+            <li>Attach 1–3 expandable images per question and randomize question order</li>
+            <li>Set time limits, attempt limits, passing scores, and password protection</li>
+            <li>Print results, save as HTML/text, or send scores automatically by email</li>
+            <li>Import and export question sets easily using CSV files</li>
+          </ul>
 
-            <a class="secondary-link" href="#screenshots">
-              View Screenshots &#8595;
+          <div class="app-actions" style="margin-top:auto;">
+            <a class="primary-button" href="https://hartquiz.hartsoft.us/">
+              <span>View HartQuiz Page</span>
+              <span aria-hidden="true">&#8594;</span>
             </a>
           </div>
+        </article>
 
-          <div class="hero-meta">
-            <span><i class="dot" aria-hidden="true"></i> 20 Wildlife Video Channels</span>
-            <span><i class="dot" aria-hidden="true"></i> 7 Paw-Swipe Games</span>
-            <span><i class="dot" aria-hidden="true"></i> Human-Only Exit Lock</span>
-          </div>
-        </div>
-
-        <div class="hero-showcase" aria-label="App Preview">
-          <div class="logo-spotlight">
-            <img src="assets/logo.jpg" alt="MeowPadTV cat icon" />
-          </div>
-          <div class="phone-frame phone-main">
-            <img src="assets/screenshot-home.jpg" alt="MeowPadTV Home launcher screen with Cat TV, Laser Chase, Koi Pond, and Bug Catcher" />
-          </div>
-          <div class="phone-frame phone-back">
-            <img src="assets/screenshot-cattv.jpg" alt="Cat TV channel showing songbirds and butterflies with paw tap ripples" />
-          </div>
-        </div>
-      </section>
-
-      <section id="screenshots" class="section">
-        <div class="section-header">
-          <div class="section-kicker">Inside the App</div>
-          <h2>Designed for Cat Eyes &amp; Curious Paws</h2>
-          <p>High-contrast twilight colors, swooping birds and fish across the home screen, and instant left/right swiping between channels and games.</p>
-        </div>
-
-        <div class="screenshots-grid">
-          <article class="shot-card" tabindex="0" data-img="assets/screenshot-home.jpg" data-caption="Home Launcher — Birds, fish & butterflies float over giant cat-friendly buttons">
-            <div class="shot-image-wrap">
-              <img src="assets/screenshot-home.jpg" alt="MeowPadTV home screen" loading="lazy" />
+        <article class="utility-card mail-card">
+          <div class="utility-header">
+            <div class="utility-icon mint" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="M4 7l8 6 8-6" />
+                <path d="M16 14l2 2 3-3" stroke="#fbbf24" />
+              </svg>
             </div>
             <div>
-              <div class="shot-title">Animated Cat Launcher</div>
-              <p class="shot-desc">Birds, koi fish, and butterflies glide across oversized buttons to invite every paw tap.</p>
+              <div class="badge-row" style="margin-bottom:4px;">
+                <span class="app-tag">Windows Utility</span>
+                <span class="app-tag amber">Coming Soon</span>
+              </div>
+              <h3 class="utility-title">HartMail</h3>
+              <div class="utility-former">Formerly EZMailSend &bull; Automated Email Helper</div>
             </div>
-          </article>
+          </div>
 
-          <article class="shot-card" tabindex="0" data-img="assets/screenshot-cattv.jpg" data-caption="Cat TV — 20 wildlife channels with nature sounds and soft cartoon background music">
-            <div class="shot-image-wrap">
-              <img src="assets/screenshot-cattv.jpg" alt="Cat TV wildlife video screen" loading="lazy" />
-            </div>
-            <div>
-              <div class="shot-title">20-Channel Cat TV</div>
-              <p class="shot-desc">Looping backyard birds, bunnies, squirrels, frogs, and reef fish with gentle audio &amp; paw ripples.</p>
-            </div>
-          </article>
+          <p class="app-description" style="margin-bottom:0;">
+            A simple, lightweight Windows utility for sending email automatically from scripts, shortcuts, or scheduled tasks—without wrestling with bulky mail programs.
+          </p>
 
-          <article class="shot-card" tabindex="0" data-img="assets/screenshot-koi.jpg" data-caption="Koi Pond — Splash ripples and catch gliding fish">
-            <div class="shot-image-wrap">
-              <img src="assets/screenshot-koi.jpg" alt="Koi Pond interactive game screen" loading="lazy" />
-            </div>
-            <div>
-              <div class="shot-title">Koi Pond &amp; Prey Games</div>
-              <p class="shot-desc">Splash water ripples in Koi Pond, chase laser dots, or swat fluttering butterflies &amp; beetles.</p>
-            </div>
-          </article>
+          <ul class="utility-list">
+            <li>Send plain-text notes or rich formatted HTML emails with images</li>
+            <li>Include regular file attachments and embedded inline images</li>
+            <li>Supports both standard and secure encrypted mail connections</li>
+            <li>Carbon copy (CC) and blind copy (BCC) lists for easy group updates</li>
+            <li>Plugs smoothly into everyday Windows automation and scheduled tasks</li>
+          </ul>
 
-          <article class="shot-card" tabindex="0" data-img="assets/screenshot-toys.jpg" data-caption="Toys & Games — Yarn Bounce, Mouse Peek, Purr Piano, and Feather Wand">
-            <div class="shot-image-wrap">
-              <img src="assets/screenshot-toys.jpg" alt="MeowPadTV second home screen with Yarn Bounce and Feather Wand" loading="lazy" />
-            </div>
-            <div>
-              <div class="shot-title">7 Interactive Toys</div>
-              <p class="shot-desc">Bounce glowing yarn, tap musical Purr Piano keys, catch peeking mice, and swat dangling feathers.</p>
-            </div>
-          </article>
+          <div class="app-actions" style="margin-top:auto;">
+            <a class="secondary-link" style="border-color:rgba(52,211,153,0.45);color:var(--mint);" href="https://hartmail.hartsoft.us/">
+              <span>View HartMail Page</span>
+              <span aria-hidden="true">&#8594;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Products & Services by Jessica Hartmann -->
+    <section id="services" class="section">
+      <div class="section-header">
+        <div class="section-kicker amber">What We Do</div>
+        <h2>Products &amp; Services by Jessica Hartmann</h2>
+        <p>Independent software made with real care—practical, enjoyable, and built to stay useful for years.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon cyan">&#128241;</div>
+          <h3>Android Apps</h3>
+          <p>Friendly apps for phones, foldables, and tablets—from pet entertainment like MeowPad TV to crisp everyday editors like HartPad.</p>
         </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon cyan">&#128250;</div>
-            <h3>20 Shuffled TV Channels</h3>
-            <p>Each Cat TV clip includes tailored wildlife audio plus optional soft cartoon background music with its own independent volume slider.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon amber">&#128062;</div>
-            <h3>Zero Accidental Exits</h3>
-            <p>A customizable 3-to-5 second human hold lock and auto-returning unlock screen keep cats safely inside Play Mode.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon mint">&#127918;</div>
-            <h3>Effortless Paw Swipes</h3>
-            <p>Cats can swipe left or right to change channels or games, and swipe up or down anywhere to return home.</p>
-          </div>
+        <div class="feature-card">
+          <div class="feature-icon mint">&#128187;</div>
+          <h3>Windows Apps &amp; Utilities</h3>
+          <p>Straightforward desktop tools like HartQuiz and HartMail that take the hassle out of quizzes, reminders, and small everyday workflows.</p>
         </div>
-      </section>
+        <div class="feature-card">
+          <div class="feature-icon amber">&#10024;</div>
+          <h3>Custom Software &amp; Updates</h3>
+          <p>Thoughtful feature polish, multi-language support, helpful documentation, and attentive creator support across every Hartsoft.us release.</p>
+        </div>
+      </div>
 
-      <section class="cta-banner">
-        <img class="cta-logo" src="assets/logo.jpg" alt="MeowPadTV logo" />
-        <h2>Coming Soon to Google Play</h2>
-        <p>MeowPadTV by Hartsoft.us is coming soon to Google Play for Android phones and tablets.</p>
-        <span class="play-button disabled" aria-disabled="true">
-          <svg width="26" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3.6 1.8c-.4.4-.6 1-.6 1.8v16.8c0 .8.2 1.4.6 1.8l.1.1 9.4-9.4v-.2L3.7 1.7l-.1.1zm12.6 13.7l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1-.1zM16.3 15.6L13.1 12.4 3.7 21.8c.3.4.9.4 1.6 0l11-6.2zM16.3 8.4l-11-6.2c-.7-.4-1.3-.4-1.6 0l9.4 9.4 3.2-3.2z"/>
-          </svg>
-          <span class="play-button-text">
-            <span class="play-button-small">Coming Soon on</span>
-            <span class="play-button-big">Google Play</span>
-          </span>
-        </span>
-      </section>
-    </main>
+      <div class="creator-card">
+        <div class="creator-info">
+          <h3>Made Independently by Jessica Hartmann</h3>
+          <p>
+            Every app under Hartsoft.us is designed around a simple promise: keep software clean, fast, customizable, and honest. No pushy pop-ups, no confusing subscriptions, and no unnecessary clutter—just cool apps and handy utilities built with attention to detail.
+          </p>
+        </div>
+        <a class="amber-button" href="#featured-apps">
+          <span>Browse All Apps</span>
+          <span aria-hidden="true">&#8593;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ & Privacy Summary -->
+    <section id="faq" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Good to Know</div>
+        <h2>Privacy, Pricing &amp; FAQ</h2>
+        <p>Simple answers about how Hartsoft.us apps respect your device, data, and wallet.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Do Hartsoft.us apps require subscriptions?</h3>
+          <p>No. Both MeowPad TV and HartPad offer free versions with optional one-time upgrades—never recurring monthly fees or surprise charges.</p>
+        </div>
+        <div class="faq-card">
+          <h3>What about ads and accounts?</h3>
+          <p>HartPad works completely offline with no account sign-in and no ads. Your notes and documents stay right on your own device.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Can I restore a Pro purchase on a new phone?</h3>
+          <p>Yes. Any optional upgrade purchased through Google Play can be restored anytime using the built-in Restore Purchase button.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Where can I get help or updates?</h3>
+          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details and downloads, or open the Hartsoft contact form anytime.</p>
+          <button type="button" class="secondary-link" data-open-contact="true" style="margin-top:12px;cursor:pointer;font-family:inherit;font-size:0.9rem;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
+            <span>Open Contact Form</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-banner">
+      <div class="cta-icons">
+        <img class="paw" src="assets/meowpadtv-icon.jpg" alt="MeowPad TV icon" />
+        <img class="pad" src="assets/hartpad-icon.png" alt="HartPad icon" />
+      </div>
+      <h2>Explore Everything Hartsoft.us Offers</h2>
+      <p>Jump straight to MeowPad TV or HartPad, or check out the upcoming Windows utilities crafted by Jessica Hartmann.</p>
+      <div class="cta-buttons">
+        <a class="primary-button" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
+          <span>MeowPad TV</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="amber-button" href="https://hartpad.hartsoft.us/">
+          <span>HartPad</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="secondary-link" href="https://hartquiz.hartsoft.us/">
+          <span>HartQuiz &rarr;</span>
+        </a>
+        <a class="secondary-link" href="https://hartmail.hartsoft.us/">
+          <span>HartMail &rarr;</span>
+        </a>
+      </div>
+    </section>
 
     <footer>
       <div>
-        <strong>MeowPadTV</strong> &bull; Created by
-        <a href="https://hartsoft.us" target="_blank" rel="noopener noreferrer">Hartsoft.us</a>
+        <strong>Hartsoft.us</strong> &bull; Apps &amp; Utilities by <strong>Jessica Hartmann</strong> &bull; &copy; 2026
       </div>
-      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <button type="button" data-open-contact="true" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#7dd3fc;font-family:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;">
-          <span>Contact Support</span>
-        </button>
-        <span style="color:#94a3b8;font-weight:600;">Coming Soon on Google Play</span>
+      <div class="footer-links">
+        <a href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">MeowPad TV</a>
+        <a href="https://hartpad.hartsoft.us/">HartPad</a>
+        <a href="https://hartquiz.hartsoft.us/">HartQuiz</a>
+        <a href="https://hartmail.hartsoft.us/">HartMail</a>
+        <a href="#contact" data-open-contact="true">Contact</a>
+        <a href="#faq">Support &amp; Privacy</a>
       </div>
     </footer>
-  </div>
+  </main>
 
   <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
     <div class="contact-modal-dialog">
       <div class="contact-modal-header">
         <div>
-          <h2 id="contactModalTitle">MeowPad TV Support</h2>
-          <p>Questions, bug reports, or feedback from your cat? Pre-set to MeowPad TV Support.</p>
+          <h2 id="contactModalTitle">Contact Hartsoft.us</h2>
+          <p>Questions, bug reports, beta testing feedback, or general inquiries.</p>
         </div>
         <button type="button" class="contact-modal-close" id="contactModalClose" aria-label="Close contact form">&times;</button>
       </div>
@@ -969,13 +2070,13 @@
         <iframe
           class="contact-frame"
           id="contactModalFrame"
-          data-src="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?embedded=true&amp;usp=pp_url&amp;entry.1186383977=MeowPad+TV+Support"
-          title="MeowPad TV Support Form"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?embedded=true"
+          title="Hartsoft.us Contact Form"
         >Loading&#8230;</iframe>
       </div>
       <div class="contact-meta">
-        <span>Trouble viewing the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?usp=pp_url&amp;entry.1186383977=MeowPad+TV+Support" target="_blank" rel="noopener noreferrer">Open in a new tab &#8599;</a></span>
-        <button type="button" class="support-email-btn" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#7dd3fc;font-family:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;">
+        <span>Trouble viewing the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform" target="_blank" rel="noopener noreferrer">Open in a new tab &#8599;</a></span>
+        <button type="button" class="secondary-link support-email-btn" style="cursor:pointer;font-family:inherit;font-size:0.85rem;padding:8px 14px;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
           <span aria-hidden="true">&#9993;&#65039;</span>
           <span>Email support</span>
         </button>
@@ -993,94 +2094,254 @@
 
   <script>
     (function () {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxCaption = document.getElementById('lightboxCaption');
-      const lightboxClose = document.getElementById('lightboxClose');
+      // 18 HartPad Themes (9 Light + 9 Dark)
+      const hartPadThemes = [
+        { name: "Classic Notepad", bg: "#f8fafc", bar: "#e2e8f0", text: "#0f172a", swatch: "#f8fafc" },
+        { name: "Warm Sepia", bg: "#f6efe2", bar: "#e9dcc5", text: "#3d2f1e", swatch: "#efe2ca" },
+        { name: "Solarized Light", bg: "#fdf6e3", bar: "#eee8d5", text: "#33474d", swatch: "#fdf6e3" },
+        { name: "Sage Paper", bg: "#eef5ee", bar: "#d9e8da", text: "#1e3322", swatch: "#d7e8d8" },
+        { name: "Coral Blossom", bg: "#fff1f2", bar: "#ffe4e6", text: "#4c1d2c", swatch: "#fecdd3" },
+        { name: "Citrus Sunburst", bg: "#fefce8", bar: "#fef08a", text: "#422006", swatch: "#fde047" },
+        { name: "Sky Lagoon", bg: "#f0f9ff", bar: "#dbeafe", text: "#0c2d48", swatch: "#bae6fd" },
+        { name: "Orchid Berry", bg: "#faf5ff", bar: "#f3e8ff", text: "#3b0764", swatch: "#e9d5ff" },
+        { name: "Meadow Mint", bg: "#ecfdf5", bar: "#d1fae5", text: "#064e3b", swatch: "#a7f3d0" },
+        { name: "Solarized Dark", bg: "#002b36", bar: "#073642", text: "#d3e2e4", swatch: "#073642" },
+        { name: "Nordic Frost", bg: "#1e293b", bar: "#293548", text: "#e2e8f0", swatch: "#334155" },
+        { name: "Twilight Plum", bg: "#261a38", bar: "#35254d", text: "#f3e8ff", swatch: "#4c1d95" },
+        { name: "AMOLED Ink", bg: "#05070d", bar: "#111622", text: "#f8fafc", swatch: "#05070d" },
+        { name: "Neon Synthwave", bg: "#1f1235", bar: "#2f1b4e", text: "#fde68a", swatch: "#d946ef" },
+        { name: "Cyber Emerald", bg: "#072019", bar: "#0e3328", text: "#6ee7b7", swatch: "#10b981" },
+        { name: "Crimson Ember", bg: "#2a1215", bar: "#3f1d22", text: "#fecdd3", swatch: "#e11d48" },
+        { name: "Cobalt Electric", bg: "#0e1d3f", bar: "#162d61", text: "#bae6fd", swatch: "#2563eb" },
+        { name: "Sunset Gold", bg: "#261a0b", bar: "#3a2711", text: "#fef3c7", swatch: "#f59e0b" }
+      ];
+
+      const hartPadFonts = [
+        { name: "JetBrains Mono", css: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
+        { name: "Roboto Mono", css: '"Roboto Mono", "Courier New", Courier, monospace' },
+        { name: "Inter", css: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif' },
+        { name: "Plus Jakarta Sans", css: '"Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, sans-serif' },
+        { name: "Lora", css: 'Lora, Georgia, Cambria, "Times New Roman", serif' },
+        { name: "System Default", css: 'system-ui, -apple-system, sans-serif' }
+      ];
+
+      const sampleText =
+        "Weekend Project Notes\n" +
+        "---------------------\n" +
+        "• Pick up treats for the cats\n" +
+        "• Export quiz CSV in HartQuiz\n" +
+        "• Test new dark theme contrast\n\n" +
+        "Offline-first. Zero clutter.";
+
+      const sampleHex =
+        "0000: 48 61 72 74 50 61 64 20  |HartPad |\n" +
+        "0008: 62 79 20 48 61 72 74 73  |by Harts|\n" +
+        "0010: 6F 66 74 2E 75 73 20 2D  |oft.us -|\n" +
+        "0018: 20 50 72 6F 20 48 65 78  | Pro Hex|\n" +
+        "0020: 20 45 64 69 74 6F 72 21  | Editor!|\n" +
+        "0028: 00 0A 4F 66 66 6C 69 6E  |..Offlin|";
+
+      // 20 Handcrafted Icon Styles (Pro)
+      const iconStyles = [
+        { name: "Classic Slate", bg: "#1e3a5f", fg: "#f8fafc" },
+        { name: "Blueprint", bg: "#1d4ed8", fg: "#e0f2fe" },
+        { name: "Parchment", bg: "#efe2c6", fg: "#4a3723" },
+        { name: "Midnight Ink", bg: "#0f172a", fg: "#38bdf8" },
+        { name: "Forest Memo", bg: "#14532d", fg: "#bbf7d0" },
+        { name: "Crimson Press", bg: "#881337", fg: "#ffe4e6" },
+        { name: "Amber Draft", bg: "#b45309", fg: "#fef3c7" },
+        { name: "Solarized Day", bg: "#fdf6e3", fg: "#268bd2" },
+        { name: "Solarized Night", bg: "#002b36", fg: "#2aa198" },
+        { name: "Twilight Plum", bg: "#4c1d95", fg: "#e9d5ff" },
+        { name: "Nordic Frost", bg: "#334155", fg: "#bae6fd" },
+        { name: "Rose Quartz", bg: "#fbcfe8", fg: "#831843" },
+        { name: "Terminal Green", bg: "#052e16", fg: "#4ade80" },
+        { name: "Retro CRT", bg: "#111827", fg: "#fbbf24" },
+        { name: "Copper Folio", bg: "#7c2d12", fg: "#fed7aa" },
+        { name: "Ocean Teal", bg: "#0f766e", fg: "#ccfbf1" },
+        { name: "Lavender Mist", bg: "#ede9fe", fg: "#5b21b6" },
+        { name: "Coral Sunset", bg: "#fb7185", fg: "#fff1f2" },
+        { name: "Pure Ink", bg: "#09090b", fg: "#fafafa" },
+        { name: "Clean Paper", bg: "#f8fafc", fg: "#1e293b" }
+      ];
+
+      let currentTheme = hartPadThemes[10]; // Nordic Frost
+      let currentFont = hartPadFonts[0];
+      let currentMode = "text";
+
+      const editorMock = document.getElementById("editorMock");
+      const editorTopbar = document.getElementById("editorTopbar");
+      const editorBody = document.getElementById("editorBody");
+      const editorStatusbar = document.getElementById("editorStatusbar");
+      const activeThemeName = document.getElementById("activeThemeName");
+      const statusLeft = document.getElementById("statusLeft");
+      const statusRight = document.getElementById("statusRight");
+      const editorTopRight = document.getElementById("editorTopRight");
+
+      function renderEditor() {
+        editorMock.style.background = currentTheme.bg;
+        editorMock.style.color = currentTheme.text;
+        editorTopbar.style.background = currentTheme.bar;
+        editorStatusbar.style.background = currentTheme.bar;
+        activeThemeName.textContent = currentTheme.name;
+        editorBody.style.fontFamily = currentMode === "hex" ? hartPadFonts[0].css : currentFont.css;
+        editorBody.textContent = currentMode === "hex" ? sampleHex : sampleText;
+        editorTopRight.textContent = currentMode === "hex" ? "HEX • 48 B" : "UTF-8";
+        statusLeft.textContent = currentMode === "hex"
+          ? "Offset 0x0018 • Selection synced"
+          : "Ln 4, Col 12 • 20 words";
+        statusRight.textContent = currentMode === "hex"
+          ? "Pro Hex Mode • Wrap saved"
+          : "Wrap: On • Auto-Save 5m";
+      }
+
+      const swatchWrap = document.getElementById("themeSwatches");
+      hartPadThemes.forEach(function (theme, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "theme-swatch" + (idx === 10 ? " active" : "");
+        btn.style.background = theme.swatch;
+        btn.title = theme.name;
+        btn.setAttribute("aria-label", "Preview theme " + theme.name);
+        btn.addEventListener("click", function () {
+          currentTheme = theme;
+          swatchWrap.querySelectorAll(".theme-swatch").forEach(function (el) { el.classList.remove("active"); });
+          btn.classList.add("active");
+          renderEditor();
+        });
+        swatchWrap.appendChild(btn);
+      });
+
+      const fontWrap = document.getElementById("fontPills");
+      hartPadFonts.forEach(function (font, idx) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "font-pill" + (idx === 0 ? " active" : "");
+        btn.textContent = font.name;
+        btn.style.fontFamily = font.css;
+        btn.addEventListener("click", function () {
+          currentFont = font;
+          fontWrap.querySelectorAll(".font-pill").forEach(function (el) { el.classList.remove("active"); });
+          btn.classList.add("active");
+          renderEditor();
+        });
+        fontWrap.appendChild(btn);
+      });
+
+      document.querySelectorAll(".mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentMode = btn.dataset.mode;
+          document.querySelectorAll(".mode-btn").forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+          renderEditor();
+        });
+      });
+
+      // Populate 20 Icon Styles Gallery
+      const iconGallery = document.getElementById("iconGallery");
+      iconStyles.forEach(function (style) {
+        const tile = document.createElement("div");
+        tile.className = "icon-tile";
+        tile.innerHTML =
+          '<div class="icon-badge" style="background:' + style.bg + ';color:' + style.fg + ';" aria-hidden="true">H</div>' +
+          '<span class="icon-name">' + style.name + "</span>";
+        iconGallery.appendChild(tile);
+      });
+
+      renderEditor();
+
+      // Lightbox for MeowPad TV screenshots
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
 
       function openLightbox(src, caption) {
         lightboxImg.src = src;
         lightboxImg.alt = caption;
         lightboxCaption.textContent = caption;
-        lightbox.classList.add('open');
+        lightbox.classList.add("open");
       }
 
       function closeLightbox() {
-        lightbox.classList.remove('open');
-        lightboxImg.src = '';
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
       }
 
-      document.querySelectorAll('.shot-card').forEach(function (card) {
-        card.addEventListener('click', function () {
+      document.querySelectorAll(".mini-shot").forEach(function (card) {
+        card.addEventListener("click", function () {
           openLightbox(card.dataset.img, card.dataset.caption);
         });
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             openLightbox(card.dataset.img, card.dataset.caption);
           }
         });
       });
 
-      lightboxClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', function (e) {
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
         if (e.target === lightbox) closeLightbox();
       });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
           closeLightbox();
         }
       });
-      document.querySelectorAll('.support-email-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+      document.querySelectorAll(".support-email-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
           var u = [115,117,112,112,111,114,116];
           var d = [104,97,114,116,115,111,102,116,46,117,115];
           var p = [109,97,105,108,116,111,58];
-          var el = document.createElement('a');
+          var el = document.createElement("a");
           el.href = String.fromCharCode.apply(null, p) + String.fromCharCode.apply(null, u) + String.fromCharCode(64) + String.fromCharCode.apply(null, d);
           document.body.appendChild(el);
           el.click();
           document.body.removeChild(el);
         });
       });
-      var contactModal = document.getElementById('contactModal');
-      var contactModalClose = document.getElementById('contactModalClose');
-      var contactModalFrame = document.getElementById('contactModalFrame');
+      var contactModal = document.getElementById("contactModal");
+      var contactModalClose = document.getElementById("contactModalClose");
+      var contactModalFrame = document.getElementById("contactModalFrame");
 
       function openContactModal() {
         if (!contactModal) return;
-        if (contactModalFrame && !contactModalFrame.getAttribute('src')) {
-          contactModalFrame.setAttribute('src', contactModalFrame.getAttribute('data-src'));
+        if (contactModalFrame && !contactModalFrame.getAttribute("src")) {
+          contactModalFrame.setAttribute("src", contactModalFrame.getAttribute("data-src"));
         }
-        contactModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        contactModal.classList.add("open");
+        document.body.style.overflow = "hidden";
       }
 
       function closeContactModal() {
         if (!contactModal) return;
-        contactModal.classList.remove('open');
-        document.body.style.overflow = '';
+        contactModal.classList.remove("open");
+        document.body.style.overflow = "";
       }
 
-      document.querySelectorAll('[data-open-contact]').forEach(function (el) {
-        el.addEventListener('click', function (e) {
+      document.querySelectorAll("[data-open-contact]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
           e.preventDefault();
           openContactModal();
         });
       });
 
-      if (contactModalClose) contactModalClose.addEventListener('click', closeContactModal);
+      if (contactModalClose) contactModalClose.addEventListener("click", closeContactModal);
       if (contactModal) {
-        contactModal.addEventListener('click', function (e) {
+        contactModal.addEventListener("click", function (e) {
           if (e.target === contactModal) closeContactModal();
         });
       }
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && contactModal && contactModal.classList.contains('open')) {
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && contactModal && contactModal.classList.contains("open")) {
           closeContactModal();
         }
       });
-      if (window.location.hash === '#contact') {
+      if (window.location.hash === "#contact") {
         openContactModal();
       }
     })();
