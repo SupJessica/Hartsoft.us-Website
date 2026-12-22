@@ -6,7 +6,7 @@
   <title>Beta Tester Application — Hartsoft.us</title>
   <meta
     name="description"
-    content="Apply to beta test upcoming Android and Windows apps from Hartsoft.us, including MeowPad TV, HartPad, HartQuiz, and HartMail."
+    content="Apply to beta test upcoming Android and Windows apps from Hartsoft.us, including MeowPad TV, HartPad, HartSpeed HUD, HartQuiz, and HartMail."
   />
   <link rel="icon" type="image/png" href="assets/hartpad-icon.png" />
   <style>
@@ -354,6 +354,17 @@
       box-shadow: 0 0 8px var(--mint);
     }
 
+    .app-pill[data-app="HartSpeed HUD"].active {
+      border-color: rgba(248, 113, 113, 0.72);
+      background: rgba(248, 113, 113, 0.14);
+      box-shadow: 0 8px 24px rgba(248, 113, 113, 0.16);
+    }
+
+    .app-pill[data-app="HartSpeed HUD"].active .app-pill-dot {
+      background: #f87171;
+      box-shadow: 0 0 8px #f87171;
+    }
+
     /* Info Strip */
     .info-grid {
       display: grid;
@@ -663,6 +674,7 @@
           <a class="nav-link" href="hartsoft.html">All Apps</a>
           <a class="nav-link" href="meowpadtv.html">MeowPad TV</a>
           <a class="nav-link" href="hartpad.html">HartPad</a>
+          <a class="nav-link" href="hartspeed.html">HartSpeed HUD</a>
           <a class="nav-link" href="hartquiz.html">HartQuiz</a>
           <a class="nav-link" href="hartmail.html">HartMail</a>
           <a class="nav-cta" href="#application-form">Apply Now &#8595;</a>
@@ -701,6 +713,10 @@
         <button type="button" class="app-pill" data-app="HartPad">
           <span class="app-pill-dot" aria-hidden="true"></span>
           <span>HartPad</span>
+        </button>
+        <button type="button" class="app-pill" data-app="HartSpeed HUD">
+          <span class="app-pill-dot" aria-hidden="true"></span>
+          <span>HartSpeed HUD</span>
         </button>
         <button type="button" class="app-pill" data-app="HartQuiz">
           <span class="app-pill-dot" aria-hidden="true"></span>
@@ -793,6 +809,7 @@
         <a href="hartsoft.html">Hartsoft.us</a>
         <a href="meowpadtv.html">MeowPad TV</a>
         <a href="hartpad.html">HartPad</a>
+        <a href="hartspeed.html">HartSpeed HUD</a>
         <a href="hartquiz.html">HartQuiz</a>
         <a href="hartmail.html">HartMail</a>
         <a href="hartsoft.html#contact">Contact</a>
@@ -829,6 +846,12 @@
           icon: "assets/hartpad-icon.png",
           formValue: "HartQuiz"
         },
+        "HartSpeed HUD": {
+          title: "HartSpeed HUD",
+          copy: "Help test HartSpeed HUD's pure-black OLED windshield speedometer, live GPS accuracy, compass styles, and touch gestures on Android.",
+          icon: "assets/hartspeed-icon.png",
+          formValue: "HartSpeed HUD"
+        },
         "HartMail": {
           title: "HartMail",
           copy: "Help test HartMail's lightweight Windows SMTP command-line utility across scripts, SSL/TLS providers, attachments, and scheduled tasks.",
@@ -842,6 +865,7 @@
         var clean = raw.replace(/\+/g, " ").trim().toLowerCase();
         if (clean === "meowpad tv" || clean === "meowpadtv") return "MeowPad TV";
         if (clean === "hartpad") return "HartPad";
+        if (clean === "hartspeed hud" || clean === "hartspeedhud" || clean === "hartspeed") return "HartSpeed HUD";
         if (clean === "hartquiz") return "HartQuiz";
         if (clean === "hartmail") return "HartMail";
         return "";
