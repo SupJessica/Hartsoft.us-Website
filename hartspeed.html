@@ -821,4 +821,1614 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size:
+      font-size: 0.82rem;
+      font-weight: 650;
+      color: var(--text-muted);
+    }
+
+    .control-label strong {
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    select {
+      width: 100%;
+      background: #000000;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .opt-chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(59, 80, 107, 0.55);
+      background: #04070a;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-chip:hover {
+      border-color: var(--cyan);
+      color: var(--white);
+    }
+
+    .opt-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+    }
+
+    .opt-chip:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      padding: 0;
+    }
+
+    .swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px #000000, 0 0 0 4px var(--cyan);
+    }
+
+    .color-picker-input {
+      width: 28px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #000000;
+      cursor: pointer;
+    }
+
+    .sub-label {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Gestures Grid */
+    .gestures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gesture-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .gesture-card:hover {
+      border-color: var(--border-slate);
+      transform: translateY(-2px);
+    }
+
+    .gesture-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+    }
+
+    .gesture-icon.red {
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .gesture-card h3 {
+      font-family: "Chakra Petch", system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .gesture-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .gesture-toast-tag {
+      margin-top: auto;
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #000000;
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .feature-tag.red { color: var(--red); }
+    .feature-tag.green { color: var(--green); }
+    .feature-tag.amber { color: var(--amber); }
+
+    .feature-card h3 {
+      font-family: "Chakra Petch", system-ui, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 10px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li::before {
+      content: "▸ ";
+      color: var(--cyan);
+    }
+
+    /* Languages Section */
+    .lang-card {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.1), transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(248, 113, 113, 0.08), transparent 45%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 780px;
+      margin: 26px auto 18px;
+    }
+
+    .lang-pill {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #000000;
+      border: 1px solid rgba(59, 80, 107, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-native {
+      font-size: 1.02rem;
+      font-weight: 750;
+      color: var(--white);
+    }
+
+    .lang-en {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .lang-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* FAQ / Support */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .faq-card h3 {
+      font-family: "Chakra Petch", system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .faq-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Closing CTA */
+    .cta-banner {
+      margin: 24px 0 44px;
+      padding: 40px 26px;
+      border-radius: 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top center, rgba(56, 189, 248, 0.14), transparent 62%),
+        var(--bg-slate);
+      border: 1.5px solid var(--border-slate);
+    }
+
+    .cta-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border-slate);
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 8px auto 22px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 26px 0 38px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-soft);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: var(--cyan);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Modal */
+    .contact-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-modal.open {
+      display: flex;
+    }
+
+    .contact-modal-dialog {
+      width: min(740px, 100%);
+      max-height: min(92vh, 960px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .contact-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .contact-modal-header h2 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .contact-modal-header p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-modal-close {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #000000;
+      color: var(--white);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .contact-modal-close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+    }
+
+    .contact-frame-wrap {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .contact-frame {
+      display: block;
+      width: 100%;
+      height: min(70vh, 760px);
+      border: 0;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 4px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .contact-meta a {
+      color: var(--cyan-bright);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 36px 0 46px;
+      }
+
+      .hero-copy {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .controls-grid,
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gestures-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .controls-grid,
+      .features-grid,
+      .gestures-grid,
+      .faq-grid,
+      .lang-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hud-layout {
+        gap: 20px;
+      }
+
+      .preview-viewport {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="hartsoft.html">
+          <img class="brand-icon" src="assets/hartspeed-icon.png" alt="HartSpeed HUD app icon" />
+          <div>
+            <div class="brand-title">Hart<span>Speed</span> HUD</div>
+            <div class="brand-sub">by Jessica Hartmann &bull; Hartsoft.us</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a class="nav-link" href="#live-preview">Live HUD</a>
+          <a class="nav-link" href="#gestures">Gestures</a>
+          <a class="nav-link" href="#features">Features</a>
+          <a class="nav-link" href="#languages">9 Languages</a>
+          <a class="nav-link" href="beta.html?app=HartSpeed+HUD">Beta</a>
+          <a class="nav-link" href="#support">Support</a>
+          <a class="nav-cta" href="hartsoft.html">&larr; All Hartsoft Apps</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          <span>Android App &bull; Coming Soon &bull; Pure-Black OLED HUD</span>
+        </div>
+
+        <h1>Night-Clear Speed on Your <span class="accent">Windshield</span></h1>
+
+        <p class="hero-copy">
+          HartSpeed HUD is a minimalist, true-black (<code>#000000</code>) automotive heads-up display speedometer for Android. Built for crisp day and night readability—mounted on your dash or mirrored directly off your windshield—with zero ads, no accounts, and offline GPS + compass.
+        </p>
+
+        <div class="hero-actions">
+          <span class="btn-disabled" aria-disabled="true">Google Play &bull; Coming Soon</span>
+          <a class="primary-button" href="#live-preview">
+            <span>Try Live HUD Preview</span>
+            <span aria-hidden="true">&#8595;</span>
+          </a>
+          <a class="secondary-link" href="beta.html?app=HartSpeed+HUD">
+            <span>Join Beta Testing &#8594;</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><i class="dot" aria-hidden="true"></i> True Black #000000 OLED</span>
+          <span><i class="dot cyan" aria-hidden="true"></i> 7 Fonts &amp; Custom Colors</span>
+          <span><i class="dot red" aria-hidden="true"></i> 5 Compass Arrow Styles</span>
+        </div>
+      </div>
+
+      <div class="windshield-stage">
+        <div class="windshield-shell">
+          <div class="windshield-top-bar">
+            <div class="windshield-icon-chip">
+              <img src="assets/hartspeed-icon.png" alt="" />
+              <span>Windshield Reflection</span>
+            </div>
+            <span class="hud-pill" id="heroStatePill">NORMAL &bull; UPRIGHT</span>
+          </div>
+
+          <div class="windshield-glass-frame">
+            <div class="windshield-glass">
+              <div class="hero-hud-readout" id="heroReadout">
+                <div class="hero-speed-stack">
+                  <div class="hero-speed-num" id="heroSpeedNum">45</div>
+                  <div class="hero-speed-unit" id="heroUnit">MPH</div>
+                </div>
+                <div class="hero-compass-mini" aria-hidden="true">
+                  <span class="hero-compass-dir">NE</span>
+                  <svg width="46" height="46" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(248,113,113,0.35)" stroke-width="2" />
+                    <circle cx="30" cy="30" r="2.2" fill="#f87171" />
+                    <g transform="rotate(45 30 30)">
+                      <polygon points="30,10 25,22 30,19" fill="#fca5a5" />
+                      <polygon points="30,10 35,22 30,19" fill="#ef4444" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <svg class="windshield-outline-svg" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+              <polygon
+                points="48,10 352,10 396,225 4,225"
+                fill="none"
+                stroke="#38bdf8"
+                stroke-width="3"
+                stroke-linejoin="round"
+                opacity="0.78"
+              />
+            </svg>
+          </div>
+          <div class="hero-phone-glow" aria-hidden="true"></div>
+
+          <div class="windshield-controls">
+            <button type="button" class="mini-toggle" id="heroMirrorBtn">Mirror (Swipe &harr;)</button>
+            <button type="button" class="mini-toggle" id="heroFlipBtn">Flip 180&deg; (Swipe &varr;)</button>
+            <button type="button" class="mini-toggle" id="heroUnitBtn">MPH / KPH</button>
+          </div>
+        </div>
+
+        <div class="splash-note">
+          <span class="splash-bar" aria-hidden="true"><i></i></span>
+          <span>2-second dark-mode splash with ambient cyan glow &amp; windshield icon before fading straight into your speed.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live HUD Preview Studio -->
+    <section id="live-preview" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Interactive Live Preview</div>
+        <h2>Customize Every Pixel Before You Drive</h2>
+        <p>Inside HartSpeed HUD, a pinned Live Preview window sits directly under the Settings header so every change updates instantaneously. Try the real controls—and gestures—right here.</p>
+      </div>
+
+      <div class="studio-shell">
+        <div class="studio-header">
+          <div class="studio-header-title">
+            <span class="studio-live-dot" aria-hidden="true"></span>
+            <span>Pinned Live HUD Preview</span>
+          </div>
+          <div class="studio-header-actions">
+            <button type="button" class="opt-chip" id="cruiseToggleBtn">Gentle Cruise: Off</button>
+            <button type="button" class="opt-chip" id="mirrorToggleBtn">Mirror: Off</button>
+            <button type="button" class="opt-chip" id="flipToggleBtn">Flip 180&deg;: Off</button>
+            <button type="button" class="opt-chip" id="resetHudBtn">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="preview-viewport" id="previewViewport" title="Drag left/right to mirror, up/down to flip, double-click for Settings hint">
+          <div class="preview-toast" id="previewToast" role="status" aria-live="polite"></div>
+
+          <div class="hud-canvas" id="hudCanvas">
+            <div class="hud-layout pos-right" id="hudLayout">
+              <div class="speed-group">
+                <div class="speed-row">
+                  <svg class="lcd-svg" id="lcdSvg" viewBox="0 0 190 96" aria-label="LCD 7-segment speed"></svg>
+                  <div class="speed-text" id="fontSpeedText" style="display:none;">45</div>
+                </div>
+                <button type="button" class="unit-btn" id="hudUnitBtn" title="Click to toggle MPH / KPH">MPH</button>
+              </div>
+
+              <div class="compass-group" id="compassGroup">
+                <div class="compass-dir-label" id="compassDirLabel">NE</div>
+                <svg class="compass-dial" id="compassDial" width="92" height="92" viewBox="0 0 100 100" aria-label="Compass dial"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-hint-pill">Drag &harr; Mirror &bull; Drag &varr; Flip 180&deg; &bull; Double-tap Settings &bull; Tap MPH/KPH</div>
+        </div>
+
+        <div class="controls-grid">
+          <!-- Speed & Layout -->
+          <div class="control-group">
+            <div class="control-group-title">Speed &amp; Display</div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Preview Speed</span>
+                <strong id="speedValueLabel">45 MPH</strong>
+              </div>
+              <input type="range" id="speedSlider" min="0" max="140" value="45" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>HUD Brightness</span>
+                <strong id="brightnessValueLabel">100%</strong>
+              </div>
+              <input type="range" id="brightnessSlider" min="25" max="100" value="100" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Edge Padding</span>
+                <strong id="paddingValueLabel">6%</strong>
+              </div>
+              <input type="range" id="paddingSlider" min="3" max="12" value="6" />
+            </div>
+
+            <div class="chip-group">
+              <button type="button" class="opt-chip active" id="unitMphBtn">MPH</button>
+              <button type="button" class="opt-chip" id="unitKphBtn">KPH</button>
+            </div>
+          </div>
+
+          <!-- Fonts & Text Styling -->
+          <div class="control-group">
+            <div class="control-group-title">Fonts &amp; Speed Color</div>
+
+            <div class="control-row">
+              <label class="sub-label" for="speedFontSelect">Display Font (7)</label>
+              <select id="speedFontSelect">
+                <option value="lcd">LCD 7-Segment (Vector)</option>
+                <option value="Chakra Petch">Chakra Petch</option>
+                <option value="Orbitron">Orbitron</option>
+                <option value="Barlow Condensed">Barlow Condensed</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Oswald">Oswald</option>
+                <option value="Antonio">Antonio</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <span class="sub-label">Color Presets (8) + Custom</span>
+              <div class="swatch-row" id="speedSwatches"></div>
+            </div>
+
+            <div class="chip-group">
+              <button type="button" class="opt-chip active" id="boldBtn">Bold</button>
+              <button type="button" class="opt-chip" id="italicBtn">Italic</button>
+              <button type="button" class="opt-chip active" id="glowBtn">Glow</button>
+              <button type="button" class="opt-chip active" id="unitVisibleBtn">Unit</button>
+              <button type="button" class="opt-chip" id="decimalBtn">Decimal</button>
+              <button type="button" class="opt-chip active" id="ghostBtn">Ghost 8s</button>
+            </div>
+          </div>
+
+          <!-- Compass Controls -->
+          <div class="control-group">
+            <div class="control-group-title">Compass (Optional)</div>
+
+            <div class="chip-group">
+              <button type="button" class="opt-chip active" id="compassToggleBtn">Compass: On</button>
+              <button type="button" class="opt-chip" data-pos="left">Left</button>
+              <button type="button" class="opt-chip" data-pos="center">Center</button>
+              <button type="button" class="opt-chip active" data-pos="right">Right</button>
+            </div>
+
+            <div class="control-row">
+              <label class="sub-label" for="arrowStyleSelect">Arrow Style (5)</label>
+              <select id="arrowStyleSelect">
+                <option value="3d_inward" selected>3D Inward</option>
+                <option value="classic">Classic</option>
+                <option value="3d_needle">3D Needle</option>
+                <option value="chevron">Chevron</option>
+                <option value="stealth">Stealth</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Heading</span>
+                <strong id="headingLabel">NE (45&deg;)</strong>
+              </div>
+              <input type="range" id="headingSlider" min="0" max="359" value="45" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Compass Size</span>
+                <strong id="compassSizeLabel">100%</strong>
+              </div>
+              <input type="range" id="compassSizeSlider" min="60" max="140" value="100" />
+            </div>
+
+            <div class="control-row">
+              <span class="sub-label">Compass Color + Custom</span>
+              <div class="swatch-row" id="compassSwatches"></div>
+            </div>
+
+            <div class="control-row">
+              <label class="sub-label" for="dirFontSelect">Direction Text Font &amp; Size</label>
+              <select id="dirFontSelect">
+                <option value="Chakra Petch">Chakra Petch</option>
+                <option value="Orbitron" selected>Orbitron</option>
+                <option value="Barlow Condensed">Barlow Condensed</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Oswald">Oswald</option>
+                <option value="Antonio">Antonio</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label">
+                <span>Direction Text Size</span>
+                <strong id="dirSizeLabel">100%</strong>
+              </div>
+              <input type="range" id="dirSizeSlider" min="60" max="160" value="100" />
+            </div>
+
+            <div class="chip-group">
+              <button type="button" class="opt-chip active" id="dirBoldBtn">Dir Bold</button>
+              <button type="button" class="opt-chip" id="dirItalicBtn">Dir Italic</button>
+              <button type="button" class="opt-chip active" id="dirGlowBtn">Dir Glow</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Touch Gestures -->
+    <section id="gestures" class="section">
+      <div class="section-header">
+        <div class="section-kicker red">Quick Touch Gestures</div>
+        <h2>Effortless Control Without Tiny Buttons</h2>
+        <p>Every everyday action works right on the open black display—keeping hint and status pills cleanly clear of your speed digits.</p>
+      </div>
+
+      <div class="gestures-grid">
+        <article class="gesture-card">
+          <div class="gesture-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 7l-5 5 5 5" />
+              <path d="M16 7l5 5-5 5" />
+              <line x1="12" y1="4" x2="12" y2="20" stroke-dasharray="2 3" />
+            </svg>
+          </div>
+          <h3>Swipe Left / Right</h3>
+          <p>Triggers a 3D horizontal mirror flip so digits project right-side-up on your car's windshield glass.</p>
+          <span class="gesture-toast-tag">Mirrored / Normal</span>
+        </article>
+
+        <article class="gesture-card">
+          <div class="gesture-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 8l5-5 5 5" />
+              <path d="M7 16l5 5 5-5" />
+              <line x1="4" y1="12" x2="20" y2="12" stroke-dasharray="2 3" />
+            </svg>
+          </div>
+          <h3>Swipe Up / Down</h3>
+          <p>Flips the entire readout 180&deg; vertically—ideal for cable routing without physically turning your phone.</p>
+          <span class="gesture-toast-tag">Upside Down / Upright</span>
+        </article>
+
+        <article class="gesture-card">
+          <div class="gesture-icon red">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="9" opacity="0.45" />
+            </svg>
+          </div>
+          <h3>Double-Tap Anywhere</h3>
+          <p>Opens the full customization Settings modal with built-in accidental-tap protection while driving.</p>
+          <span class="gesture-toast-tag">Settings Modal</span>
+        </article>
+
+        <article class="gesture-card">
+          <div class="gesture-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h16" />
+              <path d="M14 6l6 6-6 6" />
+            </svg>
+          </div>
+          <h3>Tap Unit Label</h3>
+          <p>Instantly toggles between miles per hour (MPH) and kilometers per hour (KPH) without opening a menu.</p>
+          <span class="gesture-toast-tag">MPH &harr; KPH</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Built for the Cockpit</div>
+        <h2>Zero Clutter, Maximum Readability</h2>
+        <p>Focused automotive engineering with no logins, no ads, and complete local control over every readout.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-tag">OLED Night Safety</div>
+          <h3>True Black #000000 Display</h3>
+          <p>Eliminates windshield glare and distracting light spill at night. Edge-to-edge full screen auto-hides system bars and auto-scales 3-digit speeds and compass layouts in both portrait and landscape.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-tag green">Real Sensors</div>
+          <h3>Live GPS &amp; Preview Mode</h3>
+          <p>Reads real device GPS speed in real time with clear lock and permission indicators—or switch to Preview Mode with a 0–140 MPH (0–225 KPH) slider and Gentle Cruise Animation for easy dash setup.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-tag red">Hardware Compass</div>
+          <h3>Minimalist Dial &amp; 5 Arrows</h3>
+          <p>Unlabeled rotating dial ring with clean N, NE, E, SE, S, SW, W, NW heading text above it. Pick Classic, 3D Inward, 3D Needle, Chevron, or Stealth arrows with independent size, position, font, and color.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-tag amber">Power &amp; Fit</div>
+          <h3>Orientation &amp; Dimming</h3>
+          <ul class="feature-list">
+            <li>Screen Orientation: Auto, Portrait, or Landscape</li>
+            <li>Brightness Slider: 25%–100% HUD dimming</li>
+            <li>Edge Padding: 3%–12% safe-margin adjustment</li>
+            <li>Keep Screen Awake toggle while driving</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-tag">Visual Polish</div>
+          <h3>7 Fonts &amp; Style Controls</h3>
+          <p>Custom vector LCD 7-Segment (with optional Ghost 8s unlit segments) plus Chakra Petch, Orbitron, Barlow Condensed, JetBrains Mono, Oswald, and Antonio. Independent Bold, Italic, Glow, Unit, and Decimal toggles.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-tag green">Privacy First</div>
+          <h3>100% Offline, No Accounts</h3>
+          <p>Works completely offline using your phone's GPS and motion sensors. All HUD preferences are saved locally on-device with zero ads, zero subscriptions, and zero logins—plus a one-tap Reset to Defaults.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9 Languages -->
+    <section id="languages" class="section">
+      <div class="lang-card">
+        <div class="section-kicker">Global Ready</div>
+        <h2>Localized Across 9 Languages</h2>
+        <p style="color:var(--text-muted);max-width:600px;margin:0 auto;">Switch directly inside <strong>Settings &rarr; Language</strong> with native-script labels and System Default—or through Android's per-app language settings on modern and older devices.</p>
+
+        <div class="lang-grid">
+          <div class="lang-pill"><span class="lang-native">English</span><span class="lang-en">English</span></div>
+          <div class="lang-pill"><span class="lang-native">Español</span><span class="lang-en">Spanish</span></div>
+          <div class="lang-pill"><span class="lang-native">Português</span><span class="lang-en">Portuguese</span></div>
+          <div class="lang-pill"><span class="lang-native">Italiano</span><span class="lang-en">Italian</span></div>
+          <div class="lang-pill"><span class="lang-native">Français</span><span class="lang-en">French</span></div>
+          <div class="lang-pill"><span class="lang-native">Deutsch</span><span class="lang-en">German</span></div>
+          <div class="lang-pill"><span class="lang-native">日本語</span><span class="lang-en">Japanese</span></div>
+          <div class="lang-pill"><span class="lang-native">한국어</span><span class="lang-en">Korean</span></div>
+          <div class="lang-pill"><span class="lang-native">简体中文</span><span class="lang-en">Simplified Chinese</span></div>
+        </div>
+
+        <p class="lang-note">High-contrast status pills and compass abbreviations stay crisp and properly scaled regardless of your selected language.</p>
+      </div>
+    </section>
+
+    <!-- Support / FAQ -->
+    <section id="support" class="section">
+      <div class="section-header">
+        <div class="section-kicker">Support &amp; FAQ</div>
+        <h2>Good to Know Before You Hit the Road</h2>
+        <p>Quick answers about permissions, windshield readability, and how to reach Hartsoft.us.</p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Does HartSpeed HUD require an internet connection?</h3>
+          <p>No. Speed uses your phone's built-in GPS receiver and the compass uses hardware motion sensors—everything runs offline on-device.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Does it work both on a mount and on the windshield?</h3>
+          <p>Yes. Swipe left or right to mirror horizontally for windshield reflection, or swipe up/down to flip 180&deg; vertically without rotating your phone.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Any ads, subscriptions, or accounts?</h3>
+          <p>Never. HartSpeed HUD includes no ads, no tracking, no accounts, and no subscriptions. Every preference stays saved locally on your device.</p>
+        </article>
+        <article class="faq-card">
+          <h3>Questions, bug reports, or feedback?</h3>
+          <p>Open the pre-filled HartSpeed HUD Support form anytime, or apply to help beta test early builds before launch.</p>
+          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" data-open-contact="true" class="secondary-link" style="padding:9px 15px;font-size:0.86rem;border-color:rgba(56,189,248,0.45);color:#7dd3fc;">Open Support Form</button>
+            <a class="secondary-link" href="beta.html?app=HartSpeed+HUD" style="padding:9px 15px;font-size:0.86rem;">Join Beta &#8594;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta-banner">
+      <img class="cta-icon" src="assets/hartspeed-icon.png" alt="HartSpeed HUD icon" />
+      <h2>More Apps from Hartsoft.us</h2>
+      <p>HartSpeed HUD is coming soon to Google Play. Explore the rest of the independent Android and Windows software crafted by Jessica Hartmann.</p>
+      <div class="cta-buttons">
+        <a class="primary-button" href="hartsoft.html">
+          <span>Back to Hartsoft.us</span>
+          <span aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="secondary-link" href="beta.html?app=HartSpeed+HUD">Join Beta Testing</a>
+        <a class="secondary-link" href="meowpadtv.html">MeowPad TV</a>
+        <a class="secondary-link" href="hartpad.html">HartPad</a>
+        <a class="secondary-link" href="hartquiz.html">HartQuiz</a>
+        <a class="secondary-link" href="hartmail.html">HartMail</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>HartSpeed HUD</strong> by <strong>Jessica Hartmann</strong> &bull; &copy; 2026 &bull; <strong>Hartsoft.us</strong>
+      </div>
+      <div class="footer-links">
+        <a href="hartsoft.html">Hartsoft.us</a>
+        <a href="meowpadtv.html">MeowPad TV</a>
+        <a href="hartpad.html">HartPad</a>
+        <a href="hartquiz.html">HartQuiz</a>
+        <a href="hartmail.html">HartMail</a>
+        <a href="beta.html?app=HartSpeed+HUD">Join Beta</a>
+        <a href="#contact" data-open-contact="true">Support</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Contact Modal (lazy-loaded Google Form) -->
+  <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="contact-modal-dialog">
+      <div class="contact-modal-header">
+        <div>
+          <h2 id="contactModalTitle">HartSpeed HUD Support</h2>
+          <p>Questions, bug reports, or feedback? Pre-set to HartSpeed HUD Support.</p>
+        </div>
+        <button type="button" class="contact-modal-close" id="contactModalClose" aria-label="Close contact form">&times;</button>
+      </div>
+      <div class="contact-frame-wrap">
+        <iframe
+          class="contact-frame"
+          id="contactModalFrame"
+          data-src="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?embedded=true&amp;usp=pp_url&amp;entry.1186383977=HartSpeed+HUD+Support"
+          title="HartSpeed HUD Support Form"
+        >Loading&#8230;</iframe>
+      </div>
+      <div class="contact-meta">
+        <span>Trouble viewing the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScGntMZb6ftGiJJIV8kpzEeSUDb99Wlk1gZOm-FQmpwKsME2w/viewform?usp=pp_url&amp;entry.1186383977=HartSpeed+HUD+Support" target="_blank" rel="noopener noreferrer">Open in a new tab &#8599;</a></span>
+        <button type="button" class="support-email-btn" style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#7dd3fc;font-family:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;">
+          <span aria-hidden="true">&#9993;&#65039;</span>
+          <span>Email support</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var PRESETS = [
+        { name: "White", hex: "#FFFFFF" },
+        { name: "Green", hex: "#4ADE80" },
+        { name: "Amber", hex: "#FBBF24" },
+        { name: "Cyan", hex: "#38BDF8" },
+        { name: "Red", hex: "#F87171" },
+        { name: "Rose", hex: "#FB7185" },
+        { name: "Ivory", hex: "#FEF3C7" },
+        { name: "Lime", hex: "#A3E635" }
+      ];
+
+      var SEGMENTS = {
+        "0": "abcdef",
+        "1": "bc",
+        "2": "abdeg",
+        "3": "abcdg",
+        "4": "bcfg",
+        "5": "acdfg",
+        "6": "acdefg",
+        "7": "abc",
+        "8": "abcdefg",
+        "9": "abcdfg"
+      };
+
+      var SEG_PATHS = {
+        a: "M9,4 L37,4 L32,10 L14,10 Z",
+        b: "M38,6 L42,10 L40,42 L35,45 L32,40 L34,12 Z",
+        c: "M35,48 L40,51 L38,83 L34,87 L30,81 L32,53 Z",
+        d: "M7,89 L12,83 L30,83 L34,89 Z",
+        e: "M6,51 L11,48 L14,53 L12,81 L7,87 L4,83 Z",
+        f: "M9,6 L14,12 L12,40 L9,45 L5,42 L6,10 Z",
+        g: "M11,46.5 L15,42.5 L31,42.5 L34,46.5 L30,50.5 L14,50.5 Z"
+      };
+
+      var CARDINALS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+
+      var DEFAULTS = {
+        speedMph: 45,
+        unit: "MPH",
+        font: "lcd",
+        color: "#FFFFFF",
+        bold: true,
+        italic: false,
+        glow: true,
+        showUnit: true,
+        decimal: false,
+        ghost: true,
+        brightness: 100,
+        padding: 6,
+        mirrored: false,
+        flipped: false,
+        cruise: false,
+        showCompass: true,
+        compassPos: "right",
+        arrowStyle: "3d_inward",
+        heading: 45,
+        compassSize: 100,
+        compassColor: "#F87171",
+        dirFont: "Orbitron",
+        dirSize: 100,
+        dirBold: true,
+        dirItalic: false,
+        dirGlow: true
+      };
+
+      var state = Object.assign({}, DEFAULTS);
+      var heroMirrored = false;
+      var heroFlipped = false;
+      var heroUnit = "MPH";
+      var cruiseTimer = null;
+      var cruisePhase = 0;
+      var toastTimer = null;
+
+      function hexToRgba(hex, alpha) {
+        var clean = hex.replace("#", "");
+        if (clean.length === 3) {
+          clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+        }
+        var n = parseInt(clean, 16);
+        return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha + ")";
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("previewToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 1400);
+      }
+
+      function displaySpeedValue() {
+        var raw = state.unit === "KPH" ? state.speedMph * 1.60934 : state.speedMph;
+        return state.decimal ? raw.toFixed(1) : String(Math.round(raw));
+      }
+
+      function headingToDir(deg) {
+        var idx = Math.round(((deg % 360) + 360) % 360 / 45) % 8;
+        return CARDINALS[idx];
+      }
+
+      function renderLcdSvg(text) {
+        var svg = document.getElementById("lcdSvg");
+        var isGhost = state.ghost;
+        var skew = state.italic ? -8 : 0;
+        var x = 6;
+        var parts = [];
+        var digitGap = 54;
+        var dotWidth = 18;
+        var ghostColor = hexToRgba(state.color, 0.11);
+        var activeColor = state.color;
+
+        var filterId = "lcdGlowFilter";
+        if (state.glow) {
+          parts.push(
+            '<defs><filter id="' + filterId + '" x="-35%" y="-35%" width="170%" height="170%">' +
+            '<feGaussianBlur stdDeviation="3.4" result="blur"/>' +
+            '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+            '</filter></defs>'
+          );
+        }
+
+        var chars = text.split("");
+        chars.forEach(function (ch) {
+          if (ch === ".") {
+            parts.push('<circle cx="' + (x + 6) + '" cy="83" r="5" fill="' + activeColor + '"' + (state.glow ? ' filter="url(#' + filterId + ')"' : "") + "/>");
+            x += dotWidth;
+            return;
+          }
+          var lit = SEGMENTS[ch] || "";
+          var gTransform = 'transform="translate(' + x + ',3) skewX(' + skew + ')"';
+          parts.push("<g " + gTransform + ">");
+          Object.keys(SEG_PATHS).forEach(function (segKey) {
+            var on = lit.indexOf(segKey) !== -1;
+            if (!on && !isGhost) return;
+            var fill = on ? activeColor : ghostColor;
+            var filter = on && state.glow ? ' filter="url(#' + filterId + ')"' : "";
+            var stroke = on && state.bold ? ' stroke="' + activeColor + '" stroke-width="1.3"' : "";
+            parts.push('<path d="' + SEG_PATHS[segKey] + '" fill="' + fill + '"' + stroke + filter + " />");
+          });
+          parts.push("</g>");
+          x += digitGap;
+        });
+
+        var totalW = Math.max(100, x + (state.italic ? 12 : 4));
+        svg.setAttribute("viewBox", "0 0 " + totalW + " 96");
+        svg.innerHTML = parts.join("");
+      }
+
+      function renderCompass() {
+        var dial = document.getElementById("compassDial");
+        var color = state.compassColor;
+        var soft = hexToRgba(color, 0.36);
+        var light = hexToRgba(color, 0.92);
+        var dark = hexToRgba(color, 0.52);
+        var rot = state.heading;
+        var glowFilter = state.dirGlow
+          ? '<defs><filter id="cGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+          : "";
+        var fAttr = state.dirGlow ? ' filter="url(#cGlow)"' : "";
+        var arrow = "";
+
+        if (state.arrowStyle === "classic") {
+          arrow = '<g transform="rotate(' + rot + ' 50 50)"' + fAttr + '>' +
+            '<polygon points="50,15 41,44 50,38 59,44" fill="' + color + '"/>' +
+            '<polygon points="50,82 44,54 50,60 56,54" fill="' + soft + '"/></g>';
+        } else if (state.arrowStyle === "3d_inward") {
+          arrow = '<circle cx="50" cy="50" r="4" fill="' + color + '"' + fAttr + '/>' +
+            '<g transform="rotate(' + rot + ' 50 50)"' + fAttr + '>' +
+            '<polygon points="50,12 40,29 50,24" fill="#ffffff" fill-opacity="0.72"/>' +
+            '<polygon points="50,12 60,29 50,24" fill="' + color + '"/></g>';
+        } else if (state.arrowStyle === "3d_needle") {
+          arrow = '<g transform="rotate(' + rot + ' 50 50)"' + fAttr + '>' +
+            '<polygon points="50,13 43,50 50,50" fill="#ffffff" fill-opacity="0.68"/>' +
+            '<polygon points="50,13 57,50 50,50" fill="' + color + '"/>' +
+            '<polygon points="50,87 43,50 50,50" fill="' + dark + '"/>' +
+            '<polygon points="50,87 57,50 50,50" fill="' + soft + '"/></g>' +
+            '<circle cx="50" cy="50" r="4.5" fill="#000" stroke="' + color + '" stroke-width="2"/>';
+        } else if (state.arrowStyle === "chevron") {
+          arrow = '<g transform="rotate(' + rot + ' 50 50)"' + fAttr + '>' +
+            '<polyline points="38,34 50,16 62,34" fill="none" stroke="' + color + '" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<polyline points="42,46 50,34 58,46" fill="none" stroke="' + soft + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>';
+        } else {
+          // stealth
+          arrow = '<g transform="rotate(' + rot + ' 50 50)"' + fAttr + '>' +
+            '<path d="M50,12 L64,46 L50,37 L36,46 Z" fill="' + light + '"/>' +
+            '<line x1="50" y1="37" x2="50" y2="82" stroke="' + soft + '" stroke-width="2" stroke-dasharray="4 4"/></g>';
+        }
+
+        var sizePx = Math.round(92 * (state.compassSize / 100));
+        dial.setAttribute("width", sizePx);
+        dial.setAttribute("height", sizePx);
+        dial.innerHTML = glowFilter +
+          '<circle cx="50" cy="50" r="44" fill="rgba(0,0,0,0.45)" stroke="' + soft + '" stroke-width="2.5"/>' +
+          arrow;
+      }
+
+      function renderHud() {
+        var speedStr = displaySpeedValue();
+        var lcdSvg = document.getElementById("lcdSvg");
+        var fontText = document.getElementById("fontSpeedText");
+        var unitBtn = document.getElementById("hudUnitBtn");
+        var canvas = document.getElementById("hudCanvas");
+        var layout = document.getElementById("hudLayout");
+        var compassGroup = document.getElementById("compassGroup");
+        var dirLabel = document.getElementById("compassDirLabel");
+
+        if (state.font === "lcd") {
+          lcdSvg.style.display = "block";
+          fontText.style.display = "none";
+          renderLcdSvg(speedStr);
+        } else {
+          lcdSvg.style.display = "none";
+          fontText.style.display = "block";
+          fontText.textContent = speedStr;
+          fontText.style.fontFamily = '"' + state.font + '", system-ui, sans-serif';
+          fontText.style.fontWeight = state.bold ? "700" : "500";
+          fontText.style.fontStyle = state.italic ? "italic" : "normal";
+          fontText.style.color = state.color;
+          fontText.style.textShadow = state.glow
+            ? "0 0 22px " + hexToRgba(state.color, 0.78) + ", 0 0 46px " + hexToRgba(state.color, 0.42)
+            : "none";
+        }
+
+        unitBtn.style.display = state.showUnit ? "inline-block" : "none";
+        unitBtn.textContent = state.unit;
+        unitBtn.style.color = state.color;
+        unitBtn.style.fontStyle = state.italic ? "italic" : "normal";
+        unitBtn.style.textShadow = state.glow ? "0 0 14px " + hexToRgba(state.color, 0.65) : "none";
+
+        canvas.style.opacity = String(state.brightness / 100);
+        canvas.style.padding = state.padding + "%";
+        var sx = state.mirrored ? -1 : 1;
+        var sy = state.flipped ? -1 : 1;
+        canvas.style.transform = "scale(" + sx + "," + sy + ")";
+
+        layout.className = "hud-layout pos-" + state.compassPos;
+        compassGroup.style.display = state.showCompass ? "flex" : "none";
+
+        var dirText = headingToDir(state.heading);
+        dirLabel.textContent = dirText;
+        dirLabel.style.fontFamily = '"' + state.dirFont + '", system-ui, sans-serif';
+        dirLabel.style.fontSize = (18 * (state.dirSize / 100)).toFixed(1) + "px";
+        dirLabel.style.fontWeight = state.dirBold ? "700" : "500";
+        dirLabel.style.fontStyle = state.dirItalic ? "italic" : "normal";
+        dirLabel.style.color = state.compassColor;
+        dirLabel.style.textShadow = state.dirGlow
+          ? "0 0 14px " + hexToRgba(state.compassColor, 0.85)
+          : "none";
+        renderCompass();
+
+        // Sync labels & toggle states
+        var slider = document.getElementById("speedSlider");
+        var maxVal = state.unit === "KPH" ? 225 : 140;
+        slider.max = String(maxVal);
+        slider.value = String(Math.round(state.unit === "KPH" ? state.speedMph * 1.60934 : state.speedMph));
+        document.getElementById("speedValueLabel").textContent = speedStr + " " + state.unit;
+        document.getElementById("brightnessValueLabel").textContent = state.brightness + "%";
+        document.getElementById("paddingValueLabel").textContent = state.padding + "%";
+        document.getElementById("headingLabel").textContent = dirText + " (" + state.heading + "\u00B0)";
+        document.getElementById("compassSizeLabel").textContent = state.compassSize + "%";
+        document.getElementById("dirSizeLabel").textContent = state.dirSize + "%";
+
+        document.getElementById("unitMphBtn").classList.toggle("active", state.unit === "MPH");
+        document.getElementById("unitKphBtn").classList.toggle("active", state.unit === "KPH");
+        document.getElementById("boldBtn").classList.toggle("active", state.bold);
+        document.getElementById("italicBtn").classList.toggle("active", state.italic);
+        document.getElementById("glowBtn").classList.toggle("active", state.glow);
+        document.getElementById("unitVisibleBtn").classList.toggle("active", state.showUnit);
+        document.getElementById("decimalBtn").classList.toggle("active", state.decimal);
+        var ghostBtn = document.getElementById("ghostBtn");
+        ghostBtn.classList.toggle("active", state.ghost && state.font === "lcd");
+        ghostBtn.disabled = state.font !== "lcd";
+
+        document.getElementById("compassToggleBtn").classList.toggle("active", state.showCompass);
+        document.getElementById("compassToggleBtn").textContent = "Compass: " + (state.showCompass ? "On" : "Off");
+        document.getElementById("dirBoldBtn").classList.toggle("active", state.dirBold);
+        document.getElementById("dirItalicBtn").classList.toggle("active", state.dirItalic);
+        document.getElementById("dirGlowBtn").classList.toggle("active", state.dirGlow);
+        document.getElementById("mirrorToggleBtn").classList.toggle("active", state.mirrored);
+        document.getElementById("mirrorToggleBtn").textContent = "Mirror: " + (state.mirrored ? "On" : "Off");
+        document.getElementById("flipToggleBtn").classList.toggle("active", state.flipped);
+        document.getElementById("flipToggleBtn").textContent = "Flip 180\u00B0: " + (state.flipped ? "On" : "Off");
+        document.getElementById("cruiseToggleBtn").classList.toggle("active", state.cruise);
+        document.getElementById("cruiseToggleBtn").textContent = "Gentle Cruise: " + (state.cruise ? "On" : "Off");
+
+        document.querySelectorAll("[data-pos]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-pos") === state.compassPos);
+        });
+      }
+
+      function buildSwatches(containerId, currentColor, onSelect) {
+        var wrap = document.getElementById(containerId);
+        wrap.innerHTML = "";
+        PRESETS.forEach(function (p) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch" + (currentColor.toUpperCase() === p.hex.toUpperCase() ? " active" : "");
+          btn.style.backgroundColor = p.hex;
+          btn.title = p.name + " (" + p.hex + ")";
+          btn.setAttribute("aria-label", p.name);
+          btn.addEventListener("click", function () {
+            onSelect(p.hex);
+            buildSwatches(containerId, p.hex, onSelect);
+          });
+          wrap.appendChild(btn);
+        });
+        var picker = document.createElement("input");
+        picker.type = "color";
+        picker.className = "color-picker-input";
+        picker.value = currentColor;
+        picker.title = "Custom color picker";
+        picker.setAttribute("aria-label", "Custom color picker");
+        picker.addEventListener("input", function () {
+          onSelect(picker.value);
+          wrap.querySelectorAll(".swatch").forEach(function (s) { s.classList.remove("active"); });
+        });
+        wrap.appendChild(picker);
+      }
+
+      function setCruise(enabled) {
+        state.cruise = enabled;
+        clearInterval(cruiseTimer);
+        if (enabled) {
+          cruiseTimer = setInterval(function () {
+            cruisePhase += 0.08;
+            state.speedMph = Math.round(52 + Math.sin(cruisePhase) * 14);
+            state.heading = Math.round((state.heading + 1) % 360);
+            document.getElementById("headingSlider").value = String(state.heading);
+            renderHud();
+          }, 90);
+          showToast("Gentle Cruise On");
+        }
+        renderHud();
+      }
+
+      // Hero windshield interactive toggles
+      function syncHero() {
+        var readout = document.getElementById("heroReadout");
+        readout.classList.toggle("mirrored", heroMirrored);
+        readout.classList.toggle("flipped", heroFlipped);
+        document.getElementById("heroSpeedNum").textContent = heroUnit === "KPH" ? "72" : "45";
+        document.getElementById("heroUnit").textContent = heroUnit;
+        document.getElementById("heroMirrorBtn").classList.toggle("active", heroMirrored);
+        document.getElementById("heroFlipBtn").classList.toggle("active", heroFlipped);
+        document.getElementById("heroUnitBtn").classList.toggle("active", heroUnit === "KPH");
+        document.getElementById("heroStatePill").textContent =
+          (heroMirrored ? "MIRRORED" : "NORMAL") + " \u2022 " + (heroFlipped ? "UPSIDE DOWN" : "UPRIGHT");
+      }
+
+      document.getElementById("heroMirrorBtn").addEventListener("click", function () {
+        heroMirrored = !heroMirrored;
+        syncHero();
+      });
+      document.getElementById("heroFlipBtn").addEventListener("click", function () {
+        heroFlipped = !heroFlipped;
+        syncHero();
+      });
+      document.getElementById("heroUnitBtn").addEventListener("click", function () {
+        heroUnit = heroUnit === "MPH" ? "KPH" : "MPH";
+        syncHero();
+      });
+
+      // Live Studio Control Listeners
+      document.getElementById("speedSlider").addEventListener("input", function (e) {
+        if (state.cruise) setCruise(false);
+        var v = Number(e.target.value);
+        state.speedMph = state.unit === "KPH" ? v / 1.60934 : v;
+        renderHud();
+      });
+      document.getElementById("brightnessSlider").addEventListener("input", function (e) {
+        state.brightness = Number(e.target.value);
+        renderHud();
+      });
+      document.getElementById("paddingSlider").addEventListener("input", function (e) {
+        state.padding = Number(e.target.value);
+        renderHud();
+      });
+      document.getElementById("unitMphBtn").addEventListener("click", function () {
+        state.unit = "MPH";
+        showToast("Units: MPH");
+        renderHud();
+      });
+      document.getElementById("unitKphBtn").addEventListener("click", function () {
+        state.unit = "KPH";
+        showToast("Units: KPH");
+        renderHud();
+      });
+      document.getElementById("hudUnitBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        state.unit = state.unit === "MPH" ? "KPH" : "MPH";
+        showToast("Units: " + state.unit);
+        renderHud();
+      });
+      document.getElementById("speedFontSelect").addEventListener("change", function (e) {
+        state.font = e.target.value;
+        renderHud();
+      });
+      document.getElementById("boldBtn").addEventListener("click", function () { state.bold = !state.bold; renderHud(); });
+      document.getElementById("italicBtn").addEventListener("click", function () { state.italic = !state.italic; renderHud(); });
+      document.getElementById("glowBtn").addEventListener("click", function () { state.glow = !state.glow; renderHud(); });
+      document.getElementById("unitVisibleBtn").addEventListener("click", function () { state.showUnit = !state.showUnit; renderHud(); });
+      document.getElementById("decimalBtn").addEventListener("click", function () { state.decimal = !state.decimal; renderHud(); });
+      document.getElementById("ghostBtn").addEventListener("click", function () { state.ghost = !state.ghost; renderHud(); });
+
+      document.getElementById("compassToggleBtn").addEventListener("click", function () { state.showCompass = !state.showCompass; renderHud(); });
+      document.querySelectorAll("[data-pos]").forEach(function (b) {
+        b.addEventListener("click", function () { state.compassPos = b.getAttribute("data-pos"); renderHud(); });
+      });
+      document.getElementById("arrowStyleSelect").addEventListener("change", function (e) { state.arrowStyle = e.target.value; renderHud(); });
+      document.getElementById("headingSlider").addEventListener("input", function (e) { state.heading = Number(e.target.value); renderHud(); });
+      document.getElementById("compassSizeSlider").addEventListener("input", function (e) { state.compassSize = Number(e.target.value); renderHud(); });
+      document.getElementById("dirFontSelect").addEventListener("change", function (e) { state.dirFont = e.target.value; renderHud(); });
+      document.getElementById("dirSizeSlider").addEventListener("input", function (e) { state.dirSize = Number(e.target.value); renderHud(); });
+      document.getElementById("dirBoldBtn").addEventListener("click", function () { state.dirBold = !state.dirBold; renderHud(); });
+      document.getElementById("dirItalicBtn").addEventListener("click", function () { state.dirItalic = !state.dirItalic; renderHud(); });
+      document.getElementById("dirGlowBtn").addEventListener("click", function () { state.dirGlow = !state.dirGlow; renderHud(); });
+
+      document.getElementById("mirrorToggleBtn").addEventListener("click", function () {
+        state.mirrored = !state.mirrored;
+        showToast(state.mirrored ? "Mirrored" : "Normal");
+        renderHud();
+      });
+      document.getElementById("flipToggleBtn").addEventListener("click", function () {
+        state.flipped = !state.flipped;
+        showToast(state.flipped ? "Upside Down" : "Upright");
+        renderHud();
+      });
+      document.getElementById("cruiseToggleBtn").addEventListener("click", function () {
+        setCruise(!state.cruise);
+      });
+      document.getElementById("resetHudBtn").addEventListener("click", function () {
+        setCruise(false);
+        state = Object.assign({}, DEFAULTS);
+        document.getElementById("speedFontSelect").value = state.font;
+        document.getElementById("arrowStyleSelect").value = state.arrowStyle;
+        document.getElementById("dirFontSelect").value = state.dirFont;
+        document.getElementById("brightnessSlider").value = String(state.brightness);
+        document.getElementById("paddingSlider").value = String(state.padding);
+        document.getElementById("headingSlider").value = String(state.heading);
+        document.getElementById("compassSizeSlider").value = String(state.compassSize);
+        document.getElementById("dirSizeSlider").value = String(state.dirSize);
+        initSwatches();
+        showToast("Settings Reset to Defaults");
+        renderHud();
+      });
+
+      // Gesture simulation inside the Live Preview viewport
+      var viewport = document.getElementById("previewViewport");
+      var startX = null;
+      var startY = null;
+      viewport.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("#hudUnitBtn")) return;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      viewport.addEventListener("pointerup", function (e) {
+        if (startX === null || startY === null) return;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          state.mirrored = !state.mirrored;
+          showToast(state.mirrored ? "Mirrored" : "Normal");
+          renderHud();
+        } else if (Math.abs(dy) > 42 && Math.abs(dy) > Math.abs(dx)) {
+          state.flipped = !state.flipped;
+          showToast(state.flipped ? "Upside Down" : "Upright");
+          renderHud();
+        }
+      });
+      viewport.addEventListener("dblclick", function (e) {
+        if (e.target.closest("#hudUnitBtn")) return;
+        showToast("Double-Tap \u2192 Settings Modal");
+      });
+
+      function initSwatches() {
+        buildSwatches("speedSwatches", state.color, function (hex) {
+          state.color = hex;
+          renderHud();
+        });
+        buildSwatches("compassSwatches", state.compassColor, function (hex) {
+          state.compassColor = hex;
+          renderHud();
+        });
+      }
+
+      initSwatches();
+      syncHero();
+      renderHud();
+
+      // Contact modal (lazy-loaded) + support email
+      document.querySelectorAll(".support-email-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var u = [115, 117, 112, 112, 111, 114, 116];
+          var d = [104, 97, 114, 116, 115, 111, 102, 116, 46, 117, 115];
+          var p = [109, 97, 105, 108, 116, 111, 58];
+          var el = document.createElement("a");
+          el.href = String.fromCharCode.apply(null, p) + String.fromCharCode.apply(null, u) + String.fromCharCode(64) + String.fromCharCode.apply(null, d);
+          document.body.appendChild(el);
+          el.click();
+          document.body.removeChild(el);
+        });
+      });
+
+      var contactModal = document.getElementById("contactModal");
+      var contactModalClose = document.getElementById("contactModalClose");
+      var contactModalFrame = document.getElementById("contactModalFrame");
+
+      function openContactModal() {
+        if (!contactModal) return;
+        if (contactModalFrame && !contactModalFrame.getAttribute("src")) {
+          contactModalFrame.setAttribute("src", contactModalFrame.getAttribute("data-src"));
+        }
+        contactModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-contact]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          openContactModal();
+        });
+      });
+      if (contactModalClose) contactModalClose.addEventListener("click", closeContactModal);
+      if (contactModal) {
+        contactModal.addEventListener("click", function (e) {
+          if (e.target === contactModal) closeContactModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && contactModal && contactModal.classList.contains("open")) {
+          closeContactModal();
+        }
+      });
+      if (window.location.hash === "#contact" || window.location.hash === "#contact-form") {
+        openContactModal();
+      }
+    })();
+  </script>
+</body>
+</html>
