@@ -6,7 +6,7 @@
   <title>Hartsoft.us — Apps &amp; Utilities by Jessica Hartmann</title>
   <meta
     name="description"
-    content="Hartsoft.us creates approachable Android apps, Windows apps, and everyday utilities by Jessica Hartmann—featuring MeowPad TV, HartPad, HartQuiz, and HartMail."
+    content="Hartsoft.us creates approachable Android apps, Windows apps, and everyday utilities by Jessica Hartmann—featuring MeowPad TV, HartPad, HartSpeed HUD, HartQuiz, and HartMail."
   />
   <link rel="icon" type="image/png" href="https://hartsoft.us/assets/hartpad-icon.png" />
   <style>
@@ -408,6 +408,37 @@
       border-color: rgba(251, 191, 36, 0.72);
     }
 
+    .hero-app-card.featured-hud {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(56, 189, 248, 0.16), transparent 48%),
+        radial-gradient(circle at 92% 50%, rgba(248, 113, 113, 0.12), transparent 44%),
+        #050911;
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .hero-app-card.featured-hud:hover {
+      border-color: rgba(56, 189, 248, 0.78);
+    }
+
+    .hero-app-card.featured-hud .hero-hud-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-app-card.featured-hud .hero-card-link {
+      margin-top: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .hero-card-icon {
       width: 60px;
       height: 60px;
@@ -569,6 +600,184 @@
         rgba(25, 38, 68, 0.9);
       border-color: rgba(251, 191, 36, 0.3);
       grid-template-columns: 1fr 1fr;
+    }
+
+    .app-spotlight-card.hartspeed-card {
+      background:
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.14), transparent 52%),
+        radial-gradient(circle at 88% 82%, rgba(248, 113, 113, 0.12), transparent 46%),
+        #070c16;
+      border-color: rgba(56, 189, 248, 0.34);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .app-icon-rounded.hud-icon {
+      background: linear-gradient(135deg, #38bdf8, #f87171);
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.28);
+    }
+
+    /* Interactive HartSpeed HUD Mini Preview */
+    .hud-preview-panel {
+      background: rgba(5, 9, 17, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hud-screen {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 24px 20px;
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.9), 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .hud-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: transform 0.35s ease;
+    }
+
+    .hud-stage.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .hud-stage.pos-above {
+      flex-direction: column-reverse;
+      gap: 10px;
+    }
+
+    .hud-stage.pos-below {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hud-speed-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .hud-speed-num {
+      font-size: clamp(3.3rem, 6vw, 4.4rem);
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+      color: #38bdf8;
+      text-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .hud-speed-unit {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #38bdf8;
+      opacity: 0.9;
+      margin-top: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .hud-compass {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-compass-label {
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      color: #f87171;
+      text-shadow: 0 0 12px rgba(248, 113, 113, 0.6);
+    }
+
+    .hud-compass-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(248, 113, 113, 0.45);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(248, 113, 113, 0.08), transparent 70%);
+    }
+
+    .hud-pill-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+    }
+
+    .hud-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(25, 38, 68, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .hud-chip-btn:hover {
+      color: var(--text);
+      border-color: rgba(56, 189, 248, 0.48);
+    }
+
+    .hud-chip-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+    }
+
+    .hud-color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .hud-color-dot:hover {
+      transform: scale(1.12);
+    }
+
+    .hud-color-dot.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55);
+      transform: scale(1.1);
     }
 
     .app-header-row {
@@ -1234,6 +1443,7 @@
 
     .cta-icons img.paw { border-radius: 50%; border-color: var(--cyan); }
     .cta-icons img.pad { border-radius: 16px; border-color: var(--amber); }
+    .cta-icons img.hud { border-radius: 16px; border-color: var(--cyan-bright); background: #080d11; }
 
     .cta-banner h2 { margin-bottom: 8px; }
 
@@ -1335,6 +1545,7 @@
       .hero,
       .app-spotlight-card,
       .app-spotlight-card.hartpad-card,
+      .app-spotlight-card.hartspeed-card,
       .windows-grid {
         grid-template-columns: 1fr;
       }
@@ -1377,8 +1588,14 @@
         grid-template-columns: 1fr;
       }
 
+      .hero-app-card.featured-hud {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
       .app-spotlight-card,
       .app-spotlight-card.hartpad-card,
+      .app-spotlight-card.hartspeed-card,
       .utility-card,
       .hartpad-details-wrap,
       .creator-card {
@@ -1618,6 +1835,18 @@
           <span class="hero-card-link">Visit HartPad &#8599;</span>
         </a>
 
+        <a class="hero-app-card featured-hud" href="https://hartspeed.hartsoft.us/">
+          <div class="hero-card-icon">
+            <img src="https://hartsoft.us/assets/hartspeed-icon.png" alt="HartSpeed HUD icon" />
+          </div>
+          <div class="hero-hud-body">
+            <span class="hero-card-tag">Android App &bull; Coming Soon</span>
+            <div class="hero-card-title">HartSpeed HUD</div>
+            <p class="hero-card-desc">Pure-black OLED windshield speedometer &amp; compass with mirror flip, 7 fonts, and offline GPS.</p>
+          </div>
+          <span class="hero-card-link">Visit HartSpeed HUD &#8599;</span>
+        </a>
+
         <div class="hero-mini-bar">
           <div><strong>Also for Windows:</strong> Handy desktop apps &amp; utilities</div>
           <div class="mini-pills">
@@ -1633,7 +1862,7 @@
       <div class="section-header">
         <div class="section-kicker">Featured Products</div>
         <h2>Main Apps for Android</h2>
-        <p>Two signature apps built with warmth, polish, and practical features—designed to stay fast, friendly, and respectful of your privacy.</p>
+        <p>Three signature apps built with warmth, polish, and practical features—designed to stay fast, friendly, and respectful of your privacy.</p>
       </div>
 
       <div class="spotlight-stack">
@@ -1854,6 +2083,94 @@
             </div>
           </div>
         </div>
+
+        <!-- HartSpeed HUD Spotlight -->
+        <article class="app-spotlight-card hartspeed-card">
+          <div>
+            <div class="app-header-row">
+              <div class="app-icon-rounded hud-icon">
+                <img src="https://hartsoft.us/assets/hartspeed-icon.png" alt="HartSpeed HUD app icon" />
+              </div>
+              <div>
+                <div class="badge-row">
+                  <span class="app-tag amber">Coming Soon</span>
+                  <span class="app-tag cyan">Offline &amp; Ad-Free</span>
+                  <span class="app-tag">9 Languages</span>
+                </div>
+                <h3 class="app-name">HartSpeed HUD</h3>
+                <div class="app-subtitle">Pure-Black OLED Speedometer &amp; Compass for Android</div>
+              </div>
+            </div>
+
+            <p class="app-description">
+              A minimalist true-black (<code>#000000</code>) automotive heads-up display speedometer built for effortless day and night readability—mounted on your dash or mirrored directly off your windshield. Powered by offline GPS and motion sensors with zero ads, accounts, or subscriptions.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">Pure-Black #000000 OLED</span>
+              <span class="chip">Windshield Mirror &amp; Flip</span>
+              <span class="chip">7 Display Fonts (incl. LCD)</span>
+              <span class="chip">5 Compass Styles</span>
+              <span class="chip">Live Preview Studio</span>
+              <span class="chip">MPH / KPH Tap Toggle</span>
+              <span class="chip">No Ads &bull; No Accounts</span>
+            </div>
+
+            <div class="app-actions">
+              <a class="primary-button" href="https://hartspeed.hartsoft.us/">
+                <span>Visit HartSpeed HUD</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <span class="btn-disabled" aria-disabled="true">
+                <span>Google Play &bull; Coming Soon</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hud-preview-panel" aria-label="Interactive HartSpeed HUD preview">
+            <div class="hud-screen">
+              <span class="hud-pill-badge" id="hsHudBadge">Normal &bull; Live Preview</span>
+              <div class="hud-stage pos-right" id="hsHudStage">
+                <div class="hud-speed-block">
+                  <div class="hud-speed-num" id="hsHudSpeed">45</div>
+                  <div class="hud-speed-unit" id="hsHudUnit">MPH</div>
+                </div>
+                <div class="hud-compass" id="hsHudCompass">
+                  <div class="hud-compass-label">N</div>
+                  <div class="hud-compass-ring">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 2.5L18.5 19.5L12 15.5L5.5 19.5L12 2.5Z" fill="#f87171" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-controls-row">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="hud-chip-btn" id="hsMirrorBtn">Mirror</button>
+                <button type="button" class="hud-chip-btn" id="hsUnitBtn">MPH / KPH</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" aria-label="Compass position">
+                <button type="button" class="hud-chip-btn" data-hs-pos="above">Above</button>
+                <button type="button" class="hud-chip-btn" data-hs-pos="below">Below</button>
+                <button type="button" class="hud-chip-btn active" data-hs-pos="right">Right</button>
+              </div>
+            </div>
+
+            <div class="hud-controls-row">
+              <span style="font-size:0.76rem;font-weight:650;color:var(--text-muted);">Try HUD colors (8 presets + picker in app)</span>
+              <div style="display:flex;gap:7px;align-items:center;" id="hsColorDots">
+                <button type="button" class="hud-color-dot active" data-hs-color="#38bdf8" style="background:#38bdf8;" aria-label="Cyan HUD color"></button>
+                <button type="button" class="hud-color-dot" data-hs-color="#4ade80" style="background:#4ade80;" aria-label="Green HUD color"></button>
+                <button type="button" class="hud-color-dot" data-hs-color="#fbbf24" style="background:#fbbf24;" aria-label="Amber HUD color"></button>
+                <button type="button" class="hud-color-dot" data-hs-color="#f87171" style="background:#f87171;" aria-label="Red HUD color"></button>
+                <button type="button" class="hud-color-dot" data-hs-color="#ffffff" style="background:#ffffff;" aria-label="White HUD color"></button>
+                <button type="button" class="hud-color-dot" data-hs-color="#a3e635" style="background:#a3e635;" aria-label="Lime HUD color"></button>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1958,7 +2275,7 @@
         <div class="feature-card">
           <div class="feature-icon cyan">&#128241;</div>
           <h3>Android Apps</h3>
-          <p>Friendly apps for phones, foldables, and tablets—from pet entertainment like MeowPad TV to crisp everyday editors like HartPad.</p>
+          <p>Friendly apps for phones, foldables, and tablets—from pet entertainment like MeowPad TV to everyday editors like HartPad and driving tools like HartSpeed HUD.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon mint">&#128187;</div>
@@ -1997,11 +2314,11 @@
       <div class="faq-grid">
         <div class="faq-card">
           <h3>Do Hartsoft.us apps require subscriptions?</h3>
-          <p>No. Both MeowPad TV and HartPad offer free versions with optional one-time upgrades—never recurring monthly fees or surprise charges.</p>
+          <p>No. MeowPad TV, HartPad, and HartSpeed HUD never use recurring monthly fees or surprise charges—just honest apps with optional one-time upgrades where offered.</p>
         </div>
         <div class="faq-card">
           <h3>What about ads and accounts?</h3>
-          <p>HartPad works completely offline with no account sign-in and no ads. Your notes and documents stay right on your own device.</p>
+          <p>HartPad and HartSpeed HUD work completely offline with no account sign-in and no ads. Your notes, preferences, and GPS stay right on your own device.</p>
         </div>
         <div class="faq-card">
           <h3>Can I restore a Pro purchase on a new phone?</h3>
@@ -2009,7 +2326,7 @@
         </div>
         <div class="faq-card">
           <h3>Where can I get help or updates?</h3>
-          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartQuiz, or HartMail—for the latest release details and downloads, or open the Hartsoft contact form anytime.</p>
+          <p>Visit any app’s dedicated site—MeowPad TV, HartPad, HartSpeed HUD, HartQuiz, or HartMail—for the latest release details and downloads, or open the Hartsoft contact form anytime.</p>
           <button type="button" class="secondary-link" data-open-contact="true" style="margin-top:12px;cursor:pointer;font-family:inherit;font-size:0.9rem;border-color:rgba(56,189,248,0.45);color:var(--cyan-bright);background:rgba(56,189,248,0.14);">
             <span>Open Contact Form</span>
           </button>
@@ -2022,9 +2339,10 @@
       <div class="cta-icons">
         <img class="paw" src="https://hartsoft.us/assets/meowpadtv-icon.jpg" alt="MeowPad TV icon" />
         <img class="pad" src="https://hartsoft.us/assets/hartpad-icon.png" alt="HartPad icon" />
+        <img class="hud" src="https://hartsoft.us/assets/hartspeed-icon.png" alt="HartSpeed HUD icon" />
       </div>
       <h2>Explore Everything Hartsoft.us Offers</h2>
-      <p>Jump straight to MeowPad TV or HartPad, or check out the upcoming Windows utilities crafted by Jessica Hartmann.</p>
+      <p>Jump straight to MeowPad TV, HartPad, or HartSpeed HUD, or check out the upcoming Windows utilities crafted by Jessica Hartmann.</p>
       <div class="cta-buttons">
         <a class="primary-button" href="https://meowpadtv.hartsoft.us" target="_blank" rel="noopener noreferrer">
           <span>MeowPad TV</span>
@@ -2032,6 +2350,10 @@
         </a>
         <a class="amber-button" href="https://hartpad.hartsoft.us/">
           <span>HartPad</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="secondary-link" style="border-color:rgba(56,189,248,0.55);color:var(--cyan-bright);" href="https://hartspeed.hartsoft.us/">
+          <span>HartSpeed HUD</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
         <a class="secondary-link" href="https://hartquiz.hartsoft.us/">
@@ -2255,6 +2577,48 @@
       });
 
       renderEditor();
+
+      // Interactive HartSpeed HUD Mini Preview
+      const hsStage = document.getElementById("hsHudStage");
+      const hsSpeed = document.getElementById("hsHudSpeed");
+      const hsUnit = document.getElementById("hsHudUnit");
+      const hsBadge = document.getElementById("hsHudBadge");
+      const hsMirrorBtn = document.getElementById("hsMirrorBtn");
+      const hsUnitBtn = document.getElementById("hsUnitBtn");
+      if (hsStage && hsSpeed && hsUnit && hsBadge) {
+        let hsMirrored = false;
+        let hsKph = false;
+        let hsPos = "right";
+        let hsColor = "#38bdf8";
+
+        function renderHsHud() {
+          hsStage.className = "hud-stage pos-" + hsPos + (hsMirrored ? " mirrored" : "");
+          hsSpeed.textContent = hsKph ? "72" : "45";
+          hsUnit.textContent = hsKph ? "KPH" : "MPH";
+          hsSpeed.style.color = hsColor;
+          hsSpeed.style.textShadow = "0 0 22px " + hsColor + "aa";
+          hsUnit.style.color = hsColor;
+          hsBadge.textContent = (hsMirrored ? "Mirrored" : "Normal") + " • " + (hsKph ? "KPH" : "MPH");
+          if (hsMirrorBtn) hsMirrorBtn.classList.toggle("active", hsMirrored);
+          if (hsUnitBtn) hsUnitBtn.classList.toggle("active", hsKph);
+          document.querySelectorAll("[data-hs-pos]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-hs-pos") === hsPos);
+          });
+          document.querySelectorAll("[data-hs-color]").forEach(function (d) {
+            d.classList.toggle("active", d.getAttribute("data-hs-color") === hsColor);
+          });
+        }
+
+        if (hsMirrorBtn) hsMirrorBtn.addEventListener("click", function () { hsMirrored = !hsMirrored; renderHsHud(); });
+        if (hsUnitBtn) hsUnitBtn.addEventListener("click", function () { hsKph = !hsKph; renderHsHud(); });
+        document.querySelectorAll("[data-hs-pos]").forEach(function (b) {
+          b.addEventListener("click", function () { hsPos = b.getAttribute("data-hs-pos"); renderHsHud(); });
+        });
+        document.querySelectorAll("[data-hs-color]").forEach(function (d) {
+          d.addEventListener("click", function () { hsColor = d.getAttribute("data-hs-color"); renderHsHud(); });
+        });
+        renderHsHud();
+      }
 
       // Lightbox for MeowPad TV screenshots
       const lightbox = document.getElementById("lightbox");
